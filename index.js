@@ -1,45 +1,29 @@
-/**
- * Anime.js - ESM
- * @version v4.5.0
- * @license MIT
- * @copyright 2026 - Julian Garnier
+/*
+ Copyright (c) 2012 Nevins Bartolomeo <nevins.bartolomeo@gmail.com>
+ Copyright (c) 2012 Shane Girish <shaneGirish@gmail.com>
+ Copyright (c) 2013 Daniel Wirtz <dcode@dcode.io>
+
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions
+ are met:
+ 1. Redistributions of source code must retain the above copyright
+ notice, this list of conditions and the following disclaimer.
+ 2. Redistributions in binary form must reproduce the above copyright
+ notice, this list of conditions and the following disclaimer in the
+ documentation and/or other materials provided with the distribution.
+ 3. The name of the author may not be used to endorse or promote products
+ derived from this software without specific prior written permission.
+
+ THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
+ IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+ IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY DIRECT, INDIRECT,
+ INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+ NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+ DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+ (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
+ THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-export { Timer, createTimer } from './timer/timer.js';
-export { JSAnimation, animate } from './animation/animation.js';
-export { Timeline, createTimeline } from './timeline/timeline.js';
-export { Animatable, createAnimatable } from './animatable/animatable.js';
-export { Draggable, createDraggable } from './draggable/draggable.js';
-export { Scope, createScope } from './scope/scope.js';
-export { ScrollObserver, onScroll, scrollContainers } from './events/scroll.js';
-export { engine } from './engine/engine.js';
-import * as index from './easings/index.js';
-export { index as easings };
-export { AutoLayout, createLayout } from './layout/layout.js';
-import * as index$1 from './utils/index.js';
-export { index$1 as utils };
-import * as index$2 from './svg/index.js';
-export { index$2 as svg };
-import * as index$3 from './text/index.js';
-export { index$3 as text };
-export { WAAPIAnimation, waapi } from './waapi/waapi.js';
-export { globals } from './core/globals.js';
-export { cubicBezier } from './easings/cubic-bezier/index.js';
-export { steps } from './easings/steps/index.js';
-export { linear } from './easings/linear/index.js';
-export { irregular } from './easings/irregular/index.js';
-export { Spring, createSpring, spring } from './easings/spring/index.js';
-export { eases } from './easings/eases/parser.js';
-export { addChild, forEachChildren, removeChild } from './core/helpers.js';
-export { clamp, damp, degToRad, lerp, mapRange, padEnd, padStart, radToDeg, round, roundPad, snap, wrap } from './utils/chainable.js';
-export { createSeededRandom, random, randomPick, shuffle } from './utils/random.js';
-export { keepTime, sync } from './utils/time.js';
-export { cleanInlineStyles } from './core/styles.js';
-export { registerTargets as $ } from './core/targets.js';
-export { get, remove, set } from './utils/target.js';
-export { stagger } from './utils/stagger.js';
-export { createMotionPath } from './svg/motionpath.js';
-export { createDrawable } from './svg/drawable.js';
-export { morphTo } from './svg/morphto.js';
-export { TextSplitter, split, splitText } from './text/split.js';
-export { scrambleText } from './text/scramble.js';
+module.exports = require("./dist/bcrypt.js");

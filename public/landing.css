@@ -1,0 +1,461 @@
+/* IMPULZ - landing. Fondo shader (shader/shader-gradient.js) + vidrio líquido. Todas las clases llevan el prefijo lp-.
+   Apariencia fija: la landing ignora paleta/estilo/esquinas guardados en la app; solo cambia oscuro <-> claro (html[data-theme]).
+   Todo el color sale de las variables --lp-* y de las de style.css redefinidas en body.lp. */
+html{scroll-padding-top:124px}
+/* Lenis (https://github.com/darkroomengineering/lenis): estilos base recomendados */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+.lenis.lenis-smooth iframe{pointer-events:none}
+html[data-motion=reduced],html[data-motion=reduced] body{scroll-behavior:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+html.lp-root{background:#0B2D39}
+html.lp-root[data-theme=light]{background:#E2F6F4}
+
+/* ====================================================================
+   TEMA (oscuro por defecto; html[data-theme=light] lo invierte)
+   ==================================================================== */
+body.lp{
+  --lp-text:#EAF8F8;--lp-text2:rgba(230,246,247,.92);--lp-text3:rgba(214,236,238,.74);--lp-scrim:rgba(2,20,28,.52);
+  --ink:#EAF8F8;--muted:#B9CFD8;--leaf:#5FE3C0;--err:#FF9A90;--btn:#2DD4A3;--btn-ink:#06222A;
+  --lp-glass:rgba(255,255,255,.075);--lp-glass2:rgba(255,255,255,.14);--lp-glass3:rgba(255,255,255,.2);
+  --lp-gloss:rgba(255,255,255,.16);--lp-spec:rgba(255,255,255,.22);
+  --lp-rim:rgba(255,255,255,.62);--lp-rim2:rgba(255,255,255,.17);
+  --lp-veil:rgba(4,24,32,.46);--lp-veil2:rgba(3,18,25,.68);--lp-flat:rgba(3,20,28,.46);
+  --lp-inset:rgba(0,18,26,.38);
+  --lp-shadow:0 22px 44px -28px rgba(0,10,16,.7);
+  --lp-hl-a:#FFE2A0;--lp-hl-b:#F4B942;--lp-hl-c:#52E3BE;
+  --lp-blur:14px;--lp-sat:1.25;
+  --card:var(--lp-glass);--tint:rgba(255,255,255,.065);--line:rgba(255,255,255,.16);--paper:transparent;
+  --gold-soft:rgba(244,185,66,.16);--ok-soft:rgba(45,212,163,.16);
+  --lp-ring:rgba(244,185,66,.55);--lp-menu:#05202A;
+}
+html[data-theme=light] body.lp{
+  --lp-text:#082A35;--lp-text2:#17404E;--lp-text3:#37566A;--lp-scrim:rgba(244,253,252,.55);
+  --ink:#082A35;--muted:#41606D;--leaf:#0A6B56;--err:#B3261E;--btn:#0E7A5A;--btn-ink:#fff;
+  --lp-glass:rgba(255,255,255,.44);--lp-glass2:rgba(255,255,255,.64);--lp-glass3:rgba(255,255,255,.8);
+  --lp-gloss:rgba(255,255,255,.6);--lp-spec:rgba(255,255,255,.9);
+  --lp-rim:rgba(255,255,255,.98);--lp-rim2:rgba(255,255,255,.7);
+  --lp-veil:rgba(240,251,250,.56);--lp-veil2:rgba(244,252,252,.76);--lp-flat:rgba(238,251,250,.5);
+  --lp-inset:rgba(255,255,255,.62);
+  --lp-shadow:0 22px 44px -28px rgba(6,70,84,.42);
+  --lp-hl-a:#0A6F86;--lp-hl-b:#0E8F6C;--lp-hl-c:#2A62C4;
+  --tint:rgba(255,255,255,.5);--line:rgba(8,42,53,.15);
+  --gold-soft:rgba(244,185,66,.26);--ok-soft:rgba(14,122,90,.12);
+  --lp-ring:rgba(180,95,0,.5);--lp-menu:#F2FBFA;
+}
+/* Alto contraste y "reducir transparencias": superficies sólidas, sin difuminado */
+html[data-contrast=high] body.lp{--lp-glass:var(--lp-solid);--lp-glass2:var(--lp-solid);--lp-glass3:var(--lp-solid);--lp-veil:var(--lp-solid);--lp-veil2:var(--lp-solid);--lp-flat:var(--lp-solid);--lp-gloss:transparent;--lp-spec:transparent;--lp-blur:0px;--lp-sat:1;--lp-solid:#0B2D39}
+html[data-contrast=high][data-theme=light] body.lp{--lp-solid:#F2FBFA}
+@media(prefers-reduced-transparency:reduce){body.lp{--lp-blur:0px;--lp-sat:1;--lp-veil:var(--lp-veil2);--lp-flat:var(--lp-veil2)}}
+
+body.lp{margin:0;font:1rem/1.6 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;background:transparent;color:var(--ink);overflow-x:hidden}
+.lp h1,.lp h2,.lp h3{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;letter-spacing:-.025em;margin:0}
+:where(.lp) p{margin:0}
+.lp-wrap{max-width:1160px;margin:0 auto;padding:0 clamp(1rem,4vw,2rem)}
+.lp-i{width:1.25rem;height:1.25rem;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.lp-i.xl{width:2.2rem;height:2.2rem;stroke-width:1.5}
+.lp-i.neg{color:var(--err)}
+
+/* Cambio de tema: se apagan las transiciones un instante para que nada parpadee ni llegue a destiempo */
+html.theme-switch *,html.theme-switch *::before,html.theme-switch *::after{transition:none!important}
+
+/* ---------- Fondo shader ---------- */
+.lp-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#0B2D39}
+/* Un solo velo, igual en toda la página: el agua se ve igual al subir y al bajar */
+.lp-bg::after{content:"";position:absolute;inset:0;background:var(--lp-flat);pointer-events:none}
+.shader-gradient-root canvas{width:100%!important;height:100%!important;display:block}
+.lp-bg[data-shader=fallback]{background:radial-gradient(60% 50% at 80% 10%,#087E8B,transparent 70%),radial-gradient(50% 50% at 10% 90%,#073B4C,transparent 70%),#0B2D39}
+html[data-theme=light] .lp-bg[data-shader=fallback]{background:radial-gradient(60% 50% at 80% 10%,#63CBC6,transparent 70%),radial-gradient(50% 50% at 10% 90%,#A6DDDD,transparent 70%),#E2F6F4}
+
+/* ====================================================================
+   VIDRIO LÍQUIDO
+   Fill translúcido + desenfoque saturado + luz en el borde (arriba-izquierda y abajo-derecha) + brillo que sigue al puntero.
+   En Chromium glass.js activa data-lens=on: el borde del vidrio dobla lo que hay detrás (refracción).
+   ==================================================================== */
+.lp-nav-in,.lp-logo-card,.lp-panel,.lp-pillar,.lp-account,.lp-who-side,.lp-trust-list,.lp-final-card,.lp-icon-btn,.lp-faq details,.lp-foot-card,.lp-callout,.lp-tabs button{
+  position:relative;
+  background-color:var(--lp-glass);
+  background-image:linear-gradient(180deg,var(--lp-gloss),transparent 46%);
+  -webkit-backdrop-filter:blur(var(--lp-blur)) saturate(var(--lp-sat));backdrop-filter:blur(var(--lp-blur)) saturate(var(--lp-sat));
+  border:1px solid transparent;
+  box-shadow:var(--lp-shadow),inset 0 1px 0 var(--lp-rim),inset 0 -1px 0 var(--lp-rim2);
+}
+/* Luz del borde */
+.lp-nav-in::after,.lp-logo-card::after,.lp-panel::after,.lp-pillar::after,.lp-account::after,.lp-who-side::after,.lp-trust-list::after,.lp-final-card::after,.lp-icon-btn::after,.lp-who-main::after,.lp-btn::after,.lp-faq details::after,.lp-foot-card::after,.lp-callout::after,.lp-tabs button::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:linear-gradient(135deg,var(--lp-rim),transparent 30%,transparent 66%,var(--lp-rim2));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+}
+@media(max-width:760px){body.lp{--lp-blur:10px}}
+
+/* ---------- Botones ---------- */
+.lp-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.65rem 1.15rem;border-radius:calc(var(--r-sm) + 6px);border:1px solid transparent;font:inherit;font-weight:700;line-height:1.2;text-decoration:none;cursor:pointer;
+  transition:transform .2s ease,box-shadow .2s,background-color .2s,filter .2s}
+.lp-btn:hover{transform:translateY(-1px)}
+.lp-btn:active{transform:scale(.97)}
+.lp-btn.big{padding:.9rem 1.55rem;font-size:1.05rem;border-radius:calc(var(--r) + 6px)}
+/* CTA principal: más grande, con brillo que respira para que resalte */
+.lp-btn.cta{padding:1.2rem 2.6rem;font-size:clamp(1.15rem,2.2vw,1.4rem);font-weight:800;border-radius:calc(var(--r) + 14px);letter-spacing:.005em;
+  box-shadow:0 14px 34px -12px color-mix(in srgb,var(--gold) 85%,transparent),inset 0 1px 0 rgba(255,255,255,.55)}
+.lp-btn.cta:hover{transform:translateY(-3px) scale(1.04);filter:brightness(1.08)}
+.lp-btn.block{display:flex;width:100%}
+/* Dorado y esmeralda: planos */
+.lp-btn.gold{color:var(--on-gold);background:var(--gold);box-shadow:0 8px 20px -12px color-mix(in srgb,var(--gold) 90%,transparent)}
+.lp-btn.gold:hover{filter:brightness(1.07)}
+.lp-btn.emerald{color:var(--btn-ink);background:var(--btn)}
+.lp-btn.emerald:hover{filter:brightness(1.08)}
+/* Fantasma: vidrio transparente */
+.lp-btn.ghost,.lp-btn.ghost-dark{color:var(--lp-text);background-color:var(--lp-glass2);background-image:linear-gradient(180deg,var(--lp-gloss),transparent 60%);
+  box-shadow:inset 0 1px 0 var(--lp-rim),inset 0 -1px 0 var(--lp-rim2)}
+.lp-btn.ghost:hover,.lp-btn.ghost-dark:hover{background-color:var(--lp-glass3)}
+.lp-link{display:inline-block;font-weight:700;color:var(--leaf);text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:2px}
+.lp-chip-unused{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:700;padding:.25rem .7rem;border-radius:99px;background:var(--ok-soft);color:var(--leaf);box-shadow:inset 0 1px 0 var(--lp-rim2)}
+.lp-chip .lp-i{width:1rem;height:1rem}
+
+/* ---------- Barra superior: cápsula de vidrio flotante ---------- */
+.lp-nav{position:fixed;inset:0 0 auto 0;height:88px;padding:8px clamp(.5rem,2vw,1.25rem) 0;z-index:60}
+.lp-nav .lp-nav-in{max-width:1160px;height:72px;margin:0 auto;padding:0 .8rem 0 1.3rem;display:flex;align-items:center;gap:1.25rem;border-radius:20px;transition:background-color .3s,box-shadow .3s}
+.lp-nav.solid .lp-nav-in{background-color:var(--lp-glass2)}
+.lp-logo{display:block;flex:none;line-height:0}
+/* Logo como máscara: toma el color del tema */
+.lp-logo-i{display:block;width:152px;height:60px;background:var(--lp-text);-webkit-mask:url(/logo-white.svg) left center/contain no-repeat;mask:url(/logo-white.svg) left center/contain no-repeat;transition:background-color .55s}
+.lp-logo-i.foot{width:240px;height:96px;-webkit-mask-position:center;mask-position:center}
+.lp-logo-i.hero{width:100%;height:auto;aspect-ratio:922/370;-webkit-mask-position:center;mask-position:center}
+.lp-links{display:flex;align-items:center;gap:.1rem;margin-left:auto}
+.lp-links>a:not(.lp-btn){color:var(--lp-text2);text-decoration:none;font-weight:600;font-size:.93rem;padding:.5rem .65rem;border-radius:10px;position:relative;transition:color .2s}
+.lp-links>a:not(.lp-btn)::after{content:"";position:absolute;left:.65rem;right:.65rem;bottom:.2rem;height:2px;border-radius:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.lp-links>a:not(.lp-btn):hover{color:var(--lp-text)}
+.lp-links>a.on{color:var(--lp-text)}
+.lp-links>a.on::after{transform:scaleX(1)}
+.lp-links-cta{display:flex;gap:.5rem;margin-left:.7rem}
+.lp-links-cta .lp-btn{padding:.45rem .95rem;border-radius:13px}
+.lp-nav-tools{display:flex;gap:.4rem;align-items:center}
+.lp-icon-btn{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:14px;color:var(--lp-text);cursor:pointer;box-shadow:inset 0 1px 0 var(--lp-rim),inset 0 -1px 0 var(--lp-rim2);transition:background-color .2s}
+.lp-icon-btn:hover{background-color:var(--lp-glass2)}
+.lp-burger{display:none}
+
+/* ---------- Inicio: el agua es el fondo ---------- */
+.lp-hero{color:var(--lp-text);padding:calc(88px + clamp(2rem,6vw,4.5rem)) 0 0;position:relative;overflow:hidden}
+.lp-hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(1.5rem,5vw,4rem);align-items:center;position:relative;z-index:1}
+.lp-hero .lp-wrap{position:relative;z-index:1}
+.lp-hero h1{font-size:clamp(2.35rem,5.6vw,4rem);line-height:1.02;font-weight:850;max-width:14em;color:var(--lp-text)}
+.lp-lead{margin-top:1.3rem;font-size:clamp(1.04rem,1.6vw,1.22rem);color:var(--lp-text2);max-width:34em}
+.lp-cta-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.9rem}
+.lp-cta-row.center{justify-content:center}
+/* Logo: gran lente de vidrio líquido que flota despacio y deja pasar un destello */
+.lp-logo-card{display:grid;place-items:center;min-height:clamp(260px,34vw,420px);padding:clamp(1.8rem,5vw,3.4rem);border-radius:calc(var(--r-lg) + 24px);--lp-blur:26px;overflow:hidden;isolation:isolate;
+  animation:lp-float 8s ease-in-out infinite}
+.lp-logo-card::before{content:"";position:absolute;inset:-40% auto -40% -60%;width:42%;transform:skewX(-18deg);z-index:0;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--lp-spec),transparent);opacity:.55;animation:lp-sheen 7s ease-in-out infinite}
+.lp-logo-card .lp-logo-i{position:relative;z-index:1;max-width:480px;filter:drop-shadow(0 10px 26px rgba(0,10,16,.35))}
+@keyframes lp-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes lp-sheen{0%,38%{transform:translateX(0) skewX(-18deg)}78%,100%{transform:translateX(520%) skewX(-18deg)}}
+.lp-hero>.lp-wrap:last-child{padding-bottom:clamp(2rem,5vw,3.5rem)}
+
+/* ---------- Secciones: sin fondo propio (se ve el mismo agua de arriba a abajo). Las separa una línea fina que se dibuja al llegar ---------- */
+.lp-sec{--gx:calc(max(0px,(100% - 1160px)/2) + clamp(1rem,4vw,2rem));padding:clamp(4rem,9vw,7.5rem) 0;position:relative}
+.lp-sec::before{content:"";position:absolute;top:0;left:var(--gx);right:var(--gx);height:1px;background:var(--lp-rim2);pointer-events:none}
+.lp-sec[hidden]{display:none}
+.lp-head{max-width:44rem;margin-bottom:clamp(1.8rem,4vw,3rem)}
+.lp-head h2,.lp-problem-lead h2,.lp-trust-ods h2{font-size:clamp(1.75rem,3.8vw,2.7rem);line-height:1.08;font-weight:850;color:var(--lp-text)}
+.lp-head p{margin-top:.9rem;color:var(--muted);font-size:1.08rem;max-width:38em}
+.lp-head.row{max-width:none;display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.lp-head.left{margin-bottom:1.5rem}
+.lp-head .lp-btn{margin-top:1.4rem}
+
+/* Problema */
+.lp-problem{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,6vw,5rem);align-items:start}
+.lp-problem-lead{position:sticky;top:124px}
+.lp-problem-lead>p{margin-top:1.1rem;color:var(--muted);font-size:1.08rem}
+.lp-callout{margin-top:1.5rem!important;padding:1rem 1.2rem;color:var(--ink)!important;border-radius:calc(var(--r) + 6px);font-weight:600;font-size:1rem!important;background-color:var(--gold-soft)}
+.lp-barriers{list-style:none;margin:0;padding:0}
+.lp-barriers li{display:flex;gap:1.1rem;padding:1.5rem 0;border-top:1px solid var(--line)}
+.lp-barriers li:last-child{border-bottom:1px solid var(--line)}
+.lp-barriers h3{font-size:1.2rem;margin-bottom:.3rem;color:var(--lp-text)}
+.lp-barriers p{color:var(--muted)}
+.lp-ico .lp-i{width:1.4rem;height:1.4rem}
+.lp-ico{flex:none;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:var(--ok-soft);color:var(--leaf);box-shadow:inset 0 1px 0 var(--lp-rim),inset 0 -1px 0 var(--lp-rim2)}
+.lp-ico.gold{background:var(--gold-soft);color:color-mix(in srgb,var(--gold) 70%,var(--ink))}
+.lp-ico.blue{background:color-mix(in srgb,var(--m-academia) 22%,transparent);color:color-mix(in srgb,var(--m-academia) 55%,var(--ink))}
+
+/* Solución */
+.lp-pillars{display:grid;gap:0;border-bottom:1px solid var(--line)}
+.lp-pillar{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:1rem clamp(1.5rem,5vw,4rem);align-items:baseline;padding:clamp(1.4rem,3vw,2.1rem) 0;border-top:1px solid var(--line)}
+.lp-pillar h3{font-size:clamp(1.7rem,3.4vw,2.5rem);color:var(--lp-text);font-weight:850}
+.lp-pillar p{color:var(--muted);font-size:1.08rem;max-width:36em}
+/* Módulos */
+.lp-mods{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(1rem,3vw,2rem);align-items:start}
+.lp-tabs{display:flex;flex-direction:column;gap:.45rem}
+.lp-tabs button{display:grid;grid-template-columns:auto 1fr;grid-template-areas:"i t" "i s";column-gap:.8rem;align-items:center;text-align:left;font:inherit;color:var(--ink);padding:.85rem 1rem;border-radius:calc(var(--r) + 6px);cursor:pointer;position:relative;transition:background-color .2s,transform .3s ease}
+.lp-tabs button::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:4px;border-radius:4px;background:var(--mc);opacity:.85}
+.lp-tabs button .lp-i{grid-area:i;color:color-mix(in srgb,var(--mc) 70%,var(--ink))}
+.lp-tabs button span{grid-area:t;font-weight:700}
+.lp-tabs button em{grid-area:s;font-style:normal;font-size:.8rem;color:var(--leaf);font-weight:600}
+.lp-tabs button em.soon{color:var(--muted)}
+.lp-tabs button:hover{background-color:var(--lp-glass2)}
+.lp-tabs button[aria-selected=true]{transform:translateX(5px);background-color:var(--lp-glass2);--lp-blur:18px}
+.lp .m-mercado{--mc:var(--m-mercado)}.lp .m-negocio{--mc:var(--m-negocio)}.lp .m-academia{--mc:var(--m-academia)}.lp .m-soon{--mc:var(--muted)}
+.lp-panel{border-radius:calc(var(--r-lg) + 10px);padding:clamp(1.3rem,3vw,2.2rem);min-height:24rem;overflow:hidden}
+.lp-panel[hidden]{display:none}
+.lp-panel.show{animation:lp-pan .35s ease both}
+@keyframes lp-pan{from{opacity:0;transform:translateY(var(--pan,14px)) scale(.985)}to{opacity:1;transform:none}}
+.lp-panel h3{font-size:1.75rem;color:var(--lp-text)}
+.lp-panel-lead{margin-top:.5rem;color:var(--muted);font-size:1.06rem;max-width:38em}
+.lp-checks{list-style:none;margin:1.4rem 0;padding:0;display:grid;gap:.75rem}
+.lp-checks li{display:flex;gap:.7rem;align-items:flex-start}
+.lp-checks .lp-i{margin-top:.2rem;width:1.1rem;height:1.1rem;color:color-mix(in srgb,var(--mc) 75%,var(--ink))}
+.lp-limit{display:flex;gap:.6rem;align-items:flex-start;font-size:.92rem;color:var(--muted);padding:.8rem 1rem;background:var(--lp-inset);border-radius:var(--r);margin-bottom:1.3rem;box-shadow:inset 0 2px 6px rgba(0,10,16,.14)}
+.lp-limit .lp-i{width:1.05rem;height:1.05rem;margin-top:.2rem}
+
+/* Cómo funciona */
+.lp-how{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(2rem,6vw,5rem);align-items:start}
+.lp-how .lp-head{position:sticky;top:124px;margin-bottom:0}
+.lp-steps{list-style:none;margin:0;padding:0;position:relative}
+.lp-steps::before,.lp-steps::after{content:"";position:absolute;left:19px;top:20px;bottom:20px;width:2px;border-radius:2px}
+.lp-steps::before{background:var(--line)}
+.lp-steps::after{background:var(--btn);transform-origin:top;transform:scaleY(var(--p,1))}
+.js .lp-steps li .lp-step-n{transition:opacity .5s ease,filter .5s ease}
+.js .lp-steps li:not(.done) .lp-step-n{opacity:.4;filter:saturate(.3)}
+.lp-steps li{position:relative;display:flex;gap:1.2rem;padding:0 0 1.1rem;align-items:flex-start}
+.lp-steps li:last-child{padding-bottom:0}
+.lp-steps li>div{flex:1;min-width:0;padding-top:.15rem}
+.lp-step-n{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--btn);color:var(--btn-ink);position:relative;z-index:1}
+.lp-steps h3{font-size:1.25rem;margin:0 0 .3rem;color:var(--lp-text)}
+.lp-steps p{color:var(--muted)}
+
+/* Para quién */
+.lp-who{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:1.2rem}
+.lp-who article{border-radius:calc(var(--r-lg) + 10px);padding:1.8rem 1.5rem;display:flex;flex-direction:column;gap:.7rem}
+.lp-who h3{font-size:1.35rem;color:var(--lp-text)}
+.lp-who-main{position:relative;color:var(--lp-text);overflow:hidden;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--btn) 34%,transparent),color-mix(in srgb,var(--m-academia) 28%,transparent) 120%);
+  -webkit-backdrop-filter:blur(var(--lp-blur)) saturate(var(--lp-sat));backdrop-filter:blur(var(--lp-blur)) saturate(var(--lp-sat));
+  box-shadow:var(--lp-shadow),inset 0 1px 0 var(--lp-rim),inset 0 -1px 0 var(--lp-rim2)}
+.lp-who-main .lp-i.xl{color:var(--gold)}
+html[data-theme=light] .lp-who-main .lp-i.xl{color:#A85600}
+.lp-who-main p{color:var(--lp-text2)}
+.lp-who-main .lp-btn{align-self:flex-start;margin-top:auto}
+.lp-who-side .lp-i.xl{color:var(--leaf)}
+.lp-who-side p{color:var(--muted)}
+
+/* Confianza */
+.lp-trust{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(2rem,6vw,5rem);align-items:center}
+.lp-trust-ods .lp-i.xl{color:var(--leaf);margin-bottom:1rem}
+.lp-trust-ods p{margin-top:1rem;color:var(--muted);font-size:1.06rem}
+.lp-trust-list{border-radius:calc(var(--r-lg) + 10px);padding:1.7rem}
+.lp-trust-list h3{font-size:1.25rem;margin-bottom:1rem;color:var(--lp-text)}
+.lp-trust-list ul{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
+.lp-trust-list li{display:flex;gap:.7rem;align-items:flex-start}
+.lp-trust-list li .lp-i{margin-top:.2rem;color:var(--leaf)}
+.lp-trust-list li .lp-i.neg{color:var(--err)}
+
+/* Preguntas */
+.lp-faq-wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(2rem,6vw,5rem);align-items:start}
+.lp-faq-wrap .lp-head{position:sticky;top:124px;margin-bottom:0}
+.lp-faq{display:grid;gap:.8rem}
+.lp-faq details{border-radius:calc(var(--r-lg) + 6px);overflow:hidden;transition:background-color .35s ease,box-shadow .35s ease}
+.lp-faq details[open],.lp-faq details.is-opening{background-color:var(--lp-glass2)}
+.lp-faq summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 1.3rem;font-weight:700;font-size:1.05rem;cursor:pointer;color:var(--lp-text);border-radius:inherit;position:relative;z-index:1;-webkit-tap-highlight-color:transparent}
+.lp-faq summary::-webkit-details-marker{display:none}
+.lp-faq summary:focus-visible{outline:2px solid var(--lp-ring);outline-offset:-3px}
+.lp-faq summary .lp-i{transition:transform .5s var(--ease-out,ease);color:var(--leaf)}
+.lp-faq details[open] summary .lp-i{transform:rotate(180deg)}
+.lp-faq details.is-closing summary .lp-i{transform:none}
+.lp-faq details>div{position:relative;z-index:1}
+.lp-faq details p{padding:0 2.6rem 1.25rem 1.3rem;color:var(--muted)}
+
+/* Llamada final: una gran lente de vidrio */
+.lp-final{text-align:center;padding:clamp(3.5rem,8vw,6rem) 0;position:relative}
+.lp-final-card{border-radius:calc(var(--r-lg) + 22px);padding:clamp(2.2rem,6vw,4.2rem) clamp(1.2rem,4vw,3rem);--lp-blur:26px;overflow:hidden}
+.lp-final-card>*{position:relative}
+.lp-final h2{font-size:clamp(1.9rem,4.4vw,3.1rem);line-height:1.08;font-weight:850;color:var(--lp-text)}
+.lp-final p{margin-top:.9rem;color:var(--lp-text2);font-size:1.1rem}
+.lp-final .lp-cta-row{margin-top:1.6rem}
+
+/* Pie: solo el logo y una frase corta, en un cristal */
+.lp-foot{padding:1rem 0 clamp(2rem,5vw,3rem);color:var(--lp-text2)}
+.lp-foot-card{display:flex;flex-direction:column;align-items:center;gap:.2rem;text-align:center;padding:clamp(1.4rem,4vw,2.2rem) 1rem;border-radius:calc(var(--r-lg) + 14px)}
+.lp-foot-card>*{position:relative;z-index:1}
+.lp-foot-card p{font-size:1.05rem;font-weight:600;color:var(--lp-text2);letter-spacing:.01em}
+
+/* ---------- Aparición al hacer scroll ----------
+   Cada titular (.rh) y bloque (.rv) entra al llegar al área visible y SALE al dejarla, cada vez, subiendo o bajando.
+   landing.js pone la clase .in mientras el elemento está visible y guarda por dónde salió en --ty / --wy, así que
+   al volver entra desde ese mismo lado. Solo usa opacity, translate y transform (sin repintar), y respeta "Reducir animaciones". */
+.js{--ease-out:cubic-bezier(.16,1,.3,1);--ease-in:cubic-bezier(.55,0,.8,.4)}
+.js .rh{visibility:hidden}
+.js .rh.is-split{visibility:visible}
+.rh .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .12em .14em .04em;margin:0 -.12em -.14em -.04em}
+.rh .wi{display:inline-block;transform:translateY(var(--wy,108%));transition:transform .45s var(--ease-in)}
+.rh.in .wi{transform:none;transition:transform 1s var(--ease-out);transition-delay:calc(var(--i,0)*.045s)}
+.js .rv{opacity:0;translate:0 var(--ty,26px);transition:opacity .35s ease,translate .5s var(--ease-in),transform .3s ease}
+.js .rv.in{opacity:1;translate:0 0;transition:opacity .8s var(--ease-out),translate 1s var(--ease-out),transform .3s ease;transition-delay:var(--d,0s),var(--d,0s),0s}
+.js .lp-sec::before{transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease-in)}
+.js .lp-sec.in::before{transform:none;transition:transform 1.3s var(--ease-out)}
+html[data-motion=reduced] .lp-logo-card,html[data-motion=reduced] .lp-logo-card::before{animation:none!important}
+html[data-motion=reduced] .rv{opacity:1!important;translate:none!important;transition:none!important}
+html[data-motion=reduced] .rh{visibility:visible!important}
+html[data-motion=reduced] .rh .wi{transform:none!important;transition:none!important}
+html[data-motion=reduced] .lp-sec::before{transform:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;translate:none;transition:none}.js .rh{visibility:visible}.rh .wi{transform:none;transition:none}.js .lp-sec::before{transform:none;transition:none}.lp-panel.show{animation:none}.lp-logo-card,.lp-logo-card::before{animation:none}.lp-faq summary .lp-i{transition:none}}
+
+/* ---------- Adaptación a pantallas pequeñas ---------- */
+@media(max-width:980px){
+  .lp-burger{display:inline-grid}
+  .lp-nav-tools{margin-left:auto}
+  .lp-links{position:fixed;left:clamp(.5rem,2vw,1.25rem);right:clamp(.5rem,2vw,1.25rem);top:88px;margin:0;padding:.8rem 1rem 1.2rem;background-color:var(--lp-menu);flex-direction:column;align-items:stretch;gap:.2rem;max-height:calc(100vh - 104px);overflow-y:auto;border-radius:22px;transform:translateY(-12px);opacity:0;visibility:hidden;transition:transform .25s,opacity .25s,visibility .25s;box-shadow:var(--lp-shadow),inset 0 1px 0 var(--lp-rim)}
+  .lp-links.open{transform:none;opacity:1;visibility:visible}
+  .lp-links>a:not(.lp-btn){padding:.8rem .6rem}
+  .lp-links>a:not(.lp-btn)::after{display:none}
+  .lp-links>a.on{color:var(--gold)}
+  .lp-links-cta{margin:.6rem 0 0;display:grid;grid-template-columns:1fr 1fr}
+  .lp-hero-grid,.lp-problem,.lp-how,.lp-trust,.lp-faq-wrap{grid-template-columns:minmax(0,1fr)}
+  .lp-problem-lead,.lp-how .lp-head,.lp-faq-wrap .lp-head{position:static}
+  .lp-mods{grid-template-columns:minmax(0,1fr)}
+  .lp-tabs{flex-direction:row;overflow-x:auto;gap:.5rem;padding-bottom:.4rem;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+  .lp-tabs button{flex:none;scroll-snap-align:start;min-width:13rem}
+  .lp-tabs button::before{left:12%;right:12%;top:auto;bottom:0;width:auto;height:3px}
+  .lp-tabs button[aria-selected=true]{transform:none}
+  .lp-who,.lp-pillar{grid-template-columns:minmax(0,1fr)}
+  .lp-logo-card{min-height:240px}
+}
+@media(max-width:520px){
+  .lp-cta-row .lp-btn.big,.lp-cta-row .lp-btn.cta{flex:1 1 100%;padding:1.1rem 1.4rem}
+  .lp-panel{min-height:0}
+  .lp-nav .lp-logo-i{width:120px;height:48px}
+  .lp-logo-i.foot{width:190px;height:76px}
+  .lp-faq summary{padding:1rem 1.05rem}
+  .lp-faq details p{padding:0 1.3rem 1.1rem 1.05rem}
+}
+
+/* ====================================================================
+   REGLA 60-30-10
+   60% fondo (el agua), 30% vidrio (tonos del mismo fondo), 10% color de marca (dorado) solo en lo que se toca.
+   Íconos, viñetas y etiquetas son neutros; el dorado queda para botones, enlaces y la pestaña activa.
+   ==================================================================== */
+body.lp{--btn:var(--gold);--btn-ink:var(--on-gold);--leaf:var(--lp-text2);--lp-link:var(--gold)}
+html[data-theme=light] body.lp{--lp-link:#8A5200}
+.lp .m-mercado,.lp .m-negocio,.lp .m-academia,.lp .m-soon{--mc:var(--lp-text2)}
+.lp-tabs button::before{opacity:0;transition:opacity .3s}
+.lp-tabs button[aria-selected=true]::before{opacity:1;background:var(--gold)}
+.lp-ico,.lp-ico.gold,.lp-ico.blue{background:var(--lp-glass2);color:var(--lp-text2)}
+.lp-link{color:var(--lp-link)}
+.lp-callout{background-color:var(--lp-glass)}
+.lp-who-main{background:var(--lp-glass2)}
+.js .lp-steps li .lp-step-n{background:var(--lp-glass3);color:var(--lp-text);box-shadow:inset 0 1px 0 var(--lp-rim)}
+.js .lp-steps li.done .lp-step-n{background:var(--gold);color:var(--on-gold)}
+.lp-steps::after{background:var(--gold)}
+
+
+/* ====================================================================
+   AJUSTES: solución con tarjetas e iconos, módulos alineados, pasos sin línea encima, responsive
+   ==================================================================== */
+/* Solución */
+.lp-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem;border:0}
+.lp-pillar{display:flex;flex-direction:column;gap:.7rem;grid-template-columns:none;align-items:stretch;padding:1.7rem 1.5rem 1.6rem;border-top:0;border-radius:calc(var(--r-lg) + 10px)}
+.lp-pillar h3{font-size:1.6rem;font-weight:850;margin-top:.4rem}
+.lp-pillar p{font-size:1rem;max-width:none}
+.lp-pillar ul{list-style:none;margin:.5rem 0 0;padding:.9rem 0 0;border-top:1px solid var(--line);display:grid;gap:.55rem;color:var(--lp-text2);font-size:.95rem}
+.lp-pillar li{display:flex;gap:.6rem;align-items:flex-start}
+.lp-pillar li .lp-i{width:1.05rem;height:1.05rem;margin-top:.22rem;color:var(--lp-text2)}
+.lp-pillar-ico{display:grid;place-items:center;flex:none;width:58px;height:58px;border-radius:18px;background:var(--lp-glass3);color:var(--lp-text);box-shadow:inset 0 1px 0 var(--lp-rim),inset 0 -1px 0 var(--lp-rim2),0 10px 22px -14px rgba(0,10,16,.5)}
+.lp-pillar-ico .lp-i{width:1.7rem;height:1.7rem;stroke-width:1.6}
+.lp-pillar-ico.sm{width:46px;height:46px;border-radius:14px}
+.lp-pillar-ico.sm .lp-i{width:1.35rem;height:1.35rem}
+.lp-account{display:flex;align-items:center;gap:1rem;margin-top:1.2rem;padding:1rem 1.3rem;border-radius:calc(var(--r-lg) + 6px)}
+.lp-account p{color:var(--muted)}.lp-account b{color:var(--lp-text)}
+
+/* Módulos: las pestañas ocupan el mismo alto que el recuadro y todas miden igual */
+.lp-mods{align-items:stretch}
+.lp-tabs{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr);gap:.6rem}
+.lp-tabs button{grid-template-columns:auto 1fr;grid-template-areas:"i t";column-gap:.9rem;padding:1rem 1.1rem;min-height:4.4rem}
+.lp-tabs button span{font-size:1.02rem;line-height:1.25}
+.lp-tabs button .lp-i{width:1.5rem;height:1.5rem}
+/* Todos los paneles ocupan el mismo sitio: el alto no cambia al pasar de uno a otro */
+.lp-panels{display:grid}
+.lp-panel{grid-area:1/1;min-height:0;display:flex;flex-direction:column}
+.lp-panel[hidden]{display:flex;visibility:hidden;opacity:0;pointer-events:none}
+.lp-panel .lp-limit{margin:auto 0 0}
+.lp-panel .lp-checks{margin-bottom:1.3rem}
+
+/* Para quién */
+.lp-who{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lp-who .lp-pillar-ico{margin-bottom:.3rem}
+.lp-who-side{border-radius:calc(var(--r-lg) + 10px)}
+
+/* Cómo funciona: la línea queda DETRÁS de los números (los pasos animados creaban su propio plano y la pintaban encima) */
+.lp-steps::before,.lp-steps::after{z-index:0}
+.lp-steps li{z-index:1}
+.lp-step-n{z-index:2;background-color:var(--lp-base,#0F3A48)}
+html[data-theme=light] body.lp{--lp-base:#DDF1F0}
+body.lp{--lp-base:#0F3A48}
+.js .lp-steps li .lp-step-n{background:linear-gradient(var(--lp-glass3),var(--lp-glass3)),var(--lp-base)}
+.js .lp-steps li.done .lp-step-n{background:var(--gold)}
+
+/* Responsive */
+@media(max-width:980px){
+  .lp-pillars{grid-template-columns:minmax(0,1fr)}
+  .lp-pillar{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:1.1rem;row-gap:.4rem}
+  .lp-pillar .lp-pillar-ico{grid-row:1/3}
+  .lp-pillar h3{margin-top:0;align-self:end}
+  .lp-pillar p,.lp-pillar ul{grid-column:1/-1}
+  .lp-pillar p{grid-column:2}
+  /* Pestañas arriba, en cuadrícula de 2 columnas: caben completas, sin barra de desplazamiento */
+  .lp-tabs{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;overflow:visible;padding:0;scroll-snap-type:none}
+  .lp-tabs button{min-width:0;min-height:0;padding:.85rem .9rem}
+  .lp-tabs button[aria-selected=true]{transform:none}
+  .lp-panel{min-height:0}
+}
+@media(max-width:700px){
+  .lp-who{grid-template-columns:minmax(0,1fr)}
+  .lp-account{align-items:flex-start}
+}
+@media(max-width:520px){
+  .lp-pillar{display:flex}
+  .lp-pillar p{grid-column:auto}
+  .lp-tabs{gap:.5rem}
+  .lp-tabs button{grid-template-columns:minmax(0,1fr);grid-template-areas:"i" "t";justify-items:center;text-align:center;row-gap:.35rem;padding:.8rem .5rem}
+  .lp-tabs button span{font-size:.9rem}
+  .lp-steps li{gap:.9rem}
+  .lp-panel h3{font-size:1.45rem}
+}
+@media(max-width:360px){.lp-tabs button span{font-size:.82rem}}
+
+/* Menú móvil: el botón único de crear cuenta ocupa todo el ancho */
+@media(max-width:980px){.lp-links-cta{grid-template-columns:minmax(0,1fr)}.lp-links-cta .lp-btn{width:100%}}
+
+
+/* Todo lo que puedes hacer: ocupa casi toda la pantalla, con el título arriba y seis tarjetas */
+.lp-trust{grid-template-columns:minmax(0,1fr);gap:clamp(1.8rem,4vw,3rem);align-items:start}
+.lp-trust-ods{max-width:44rem}
+.lp-can{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+.lp-cantile{padding:clamp(1.5rem,2.6vw,2.2rem) clamp(1.3rem,2.4vw,1.9rem)}
+.lp-cantile h3{font-size:clamp(1.2rem,1.9vw,1.5rem);margin-top:.5rem}
+.lp-cantile p{font-size:1.02rem}
+@media(min-width:981px){
+  .lp-trust-sec{min-height:calc(100vh - 3rem);min-height:calc(100svh - 3rem);display:flex;align-items:center}
+  .lp-trust-sec .lp-wrap{width:100%}
+  .lp-can{grid-auto-rows:1fr}
+  .lp-cantile{justify-content:flex-start}
+}
+@media(max-width:980px){
+  .lp-can{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lp-cantile{display:flex;flex-direction:column}
+  .lp-cantile .lp-pillar-ico{grid-row:auto}
+  .lp-cantile p{grid-column:auto}
+}
+@media(max-width:600px){.lp-can{grid-template-columns:minmax(0,1fr)}}
+
+/* Escritorio: título a la izquierda y seis tarjetas compactas a la derecha, todo dentro de una sola pantalla */
+@media(min-width:981px){
+  .lp-trust-sec{padding-top:clamp(2.5rem,5vh,4rem);padding-bottom:clamp(2.5rem,5vh,4rem)}
+  .lp-trust{grid-template-columns:minmax(0,4fr) minmax(0,8fr);align-items:center;gap:clamp(2rem,4vw,3.5rem)}
+  .lp-can{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}
+  .lp-cantile{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:1rem;row-gap:.3rem;align-items:start;padding:1.25rem 1.3rem}
+  .lp-cantile .lp-pillar-ico{grid-row:1/3;width:52px;height:52px;border-radius:16px}
+  .lp-cantile h3{margin:0;font-size:1.2rem;align-self:end}
+  .lp-cantile p{grid-column:2;font-size:.97rem}
+}

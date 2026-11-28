@@ -1,0 +1,185 @@
+/* IMPULZ - Centro de oportunidades con la apariencia de IMPULZ (fondo de agua, vidrio líquido, dorado solo en lo que se toca).
+   Usa las variables de app-skin.css (--ink, --card, --line, --gloss, --rim-*, --btn, --gold...), así que sigue el tema oscuro/claro.
+   Los selectores se limitan a #view[data-mod=oportunidades] (lo genera tools/scope-css.py); .sheet-ov y .route-ov cuelgan de <body>. */
+
+/* ---------- Material de vidrio ---------- */
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .glass{position:relative;background-color:var(--card);background-image:linear-gradient(180deg,var(--gloss),transparent 46%);
+  border:1px solid var(--line);border-radius:var(--r-lg);color:var(--ink);
+  box-shadow:var(--shadow),inset 1px 1px 0 var(--rim-hi),inset -1px -1px 0 var(--rim-lo);
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(1.45);backdrop-filter:blur(var(--blur)) saturate(1.45)}
+/* colores por grupo: tintes suaves; el dorado queda para botones y pestaña activa */
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .t-dinero{--tc:var(--leaf);--ts:rgba(45,212,163,.16)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .t-negocio{--tc:var(--gold);--ts:rgba(244,185,66,.18)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .t-clases{--tc:#7FB6FF;--ts:rgba(127,182,255,.17)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .t-venta{--tc:#FF9A90;--ts:rgba(255,154,144,.16)}
+html[data-theme=light] :is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .t-negocio{--tc:#9A6A00}html[data-theme=light] :is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .t-clases{--tc:#2F6FD0}html[data-theme=light] :is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .t-venta{--tc:#B3261E}
+
+/* ---------- Estructura ---------- */
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .lg-wrap{max-width:1100px;margin:0 auto;display:grid;gap:1.15rem;padding:1rem 0 4rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .lg-load{text-align:center;color:var(--muted);padding:4rem 0}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .sec{margin:1rem 0 0;font-size:1.2rem;letter-spacing:-.02em}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .sec small{font-weight:500;color:var(--muted);font-size:.88rem;margin-left:.4rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .muted{color:var(--muted)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) [data-reveal]{opacity:0}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) [data-reveal].in{opacity:1;animation:lg-rise .55s calc(var(--i,0)*.07s) backwards}
+@keyframes lg-rise{from{opacity:0;transform:translateY(16px)}}
+
+/* Pestañas de la sección (Inicio, Dinero, Negocio, Clases, Vender, Mis pasos) */
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .lg-tabs.glass{display:flex;gap:.2rem;padding:.3rem;border-radius:16px;overflow-x:auto;scrollbar-width:none;position:sticky;top:.6rem;z-index:20}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .lg-tabs::-webkit-scrollbar{display:none}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .lg-tabs button{display:flex;align-items:center;gap:.45rem;white-space:nowrap;border:0;background:transparent;color:var(--ink);font:inherit;font-weight:600;
+  padding:.55rem .95rem;border-radius:12px;cursor:pointer;transition:background-color .2s,transform .2s}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .lg-tabs button i{font-style:normal;display:inline-grid;place-items:center}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .lg-tabs button .ic{width:1.1rem;height:1.1rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .lg-tabs button:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .lg-tabs button:active{transform:scale(.97)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .lg-tabs button[aria-current=true]{background:var(--gold);color:var(--on-gold)}
+
+/* Logo de la portada */
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .opp-mark{display:block;width:100%;height:100%;background:var(--ink);-webkit-mask:url(/logo-mark.svg) center/contain no-repeat;mask:url(/logo-mark.svg) center/contain no-repeat}
+
+/* ---------- Inicio ---------- */
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .lg-hero{display:grid;grid-template-columns:minmax(90px,140px) minmax(0,1fr);gap:1.6rem;align-items:center;padding:clamp(1.2rem,3.5vw,2.2rem);border-radius:24px}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .hero-mark{width:clamp(84px,13vw,130px);aspect-ratio:1;animation:lg-float 6s ease-in-out infinite}
+@keyframes lg-float{50%{translate:0 -7px}}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .lg-hero h1,:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .ghead h1{margin:0 0 .35rem;font-size:clamp(1.6rem,4.2vw,2.4rem);line-height:1.15;letter-spacing:-.03em}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .lg-hero p,:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .ghead p{margin:0;color:var(--muted);font-size:1.03rem;line-height:1.6;max-width:62ch}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .hero-note{display:inline-flex;gap:.45rem;align-items:center;margin-top:.8rem;padding:.55rem .8rem;border:1px solid var(--line);border-radius:12px;background:var(--tint);font-size:.92rem;color:var(--ink)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .hero-actions{display:flex;gap:.9rem;align-items:center;flex-wrap:wrap;margin-top:1rem}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .hero-caption{color:var(--muted);font-size:.9rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .tile{display:grid;gap:.5rem;align-content:start;text-align:left;padding:1.25rem;cursor:pointer;font:inherit;color:var(--ink);transition:transform .25s,background-color .25s}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .tile:hover,:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .tile:focus-visible{transform:translateY(-4px)}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .tile:active{transform:scale(.98)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .tile b{font-size:1.15rem}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .tile>span:not(.ti){color:var(--muted);font-size:.95rem;line-height:1.5}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .tile em{font-style:normal;font-weight:700;color:var(--tc);font-size:.9rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .ti{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:var(--ts);color:var(--tc);transition:transform .35s}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .ti .ic{width:1.7rem;height:1.7rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .tile:hover .ti{animation:lg-bob .7s}@keyframes lg-bob{40%{transform:translateY(-6px) rotate(-6deg) scale(1.08)}}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .hscroll{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.3rem .2rem 1rem;scrollbar-width:thin}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .sn{flex:0 0 min(320px,82%);scroll-snap-align:start;display:flex;gap:.8rem;align-items:center;text-align:left;padding:.85rem 1rem;cursor:pointer;font:inherit;color:var(--ink)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .sn span{display:grid;gap:.1rem}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .sn small{color:var(--muted)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .sn b{display:flex;gap:.4rem;align-items:center}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .sn b .ic{width:1.1rem;height:1.1rem;color:var(--tc)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .rg{width:52px;height:52px;flex:none}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .rg circle{fill:none;stroke:var(--tint);stroke-width:5}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .rg .v{stroke:var(--leaf);stroke-linecap:round;transition:stroke-dasharray .8s}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .rg.warn .v{stroke:var(--gold)}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .rg text{font:700 12px "Segoe UI",system-ui,sans-serif;fill:var(--ink)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:1rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .hw{position:relative;padding:1.15rem;display:grid;gap:.35rem}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .hw i{font-style:normal;color:var(--tc,var(--leaf))}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .hw i .ic{width:1.9rem;height:1.9rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .hw span:not(.hn){color:var(--muted);line-height:1.5}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .hn{position:absolute;right:1rem;top:1rem;width:28px;height:28px;border-radius:50%;background:var(--tint);border:1px solid var(--line);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:.9rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .al{flex:0 0 min(300px,82%);scroll-snap-align:start;padding:1.05rem;display:grid;gap:.4rem;align-content:start}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .al i{font-style:normal;color:var(--gold)}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .al i .ic{width:1.8rem;height:1.8rem}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .al span{color:var(--muted);line-height:1.5}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .why{padding:.9rem 1.2rem}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .why summary{cursor:pointer;font-weight:700}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .why-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:1rem;margin-top:.8rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .why h4{margin:0 0 .3rem}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .why p,:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .why ul{margin:0;color:var(--muted);font-size:.95rem;line-height:1.55}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .why ul{padding-left:1.1rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .why-k{display:flex;flex-wrap:wrap;gap:.3rem 1.2rem;align-items:baseline}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .why-k h4{width:100%}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .why-k b{font-size:1.35rem}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .why-k span{color:var(--muted)}
+
+/* ---------- Camino de un grupo ---------- */
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .ghead{display:flex;gap:1.1rem;align-items:center;padding:clamp(1.1rem,3.5vw,1.8rem)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .ghead .ti{width:68px;height:68px;border-radius:20px;flex:none}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .ghead .ti .ic{width:2rem;height:2rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .ghead small{display:block;margin-top:.45rem;color:var(--tc);font-weight:700}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .path{list-style:none;margin:0;padding:0;display:grid;gap:1.1rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .stop{position:relative;display:grid;grid-template-columns:44px 1fr;gap:.9rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .stop::before{content:"";position:absolute;left:21px;top:46px;bottom:-1.1rem;width:2px;border-radius:2px;background:linear-gradient(var(--tc),transparent);transform-origin:top;transform:scaleY(0);transition:transform .9s .3s}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .stop.in::before{transform:scaleY(1)}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .stop:last-child::before{display:none}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .num{width:44px;height:44px;border-radius:50%;background:var(--tint);border:1.5px solid var(--tc);color:var(--ink);font-weight:800;font-size:1.1rem;display:grid;place-items:center}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .oc{display:grid;grid-template-columns:auto 1fr;gap:.4rem 1rem;align-items:start;text-align:left;padding:1.05rem;cursor:pointer;font:inherit;color:var(--ink);transition:transform .25s}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .oc:hover,:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .oc:focus-visible{transform:translateY(-3px)}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .oc:active{transform:scale(.99)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .ci{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:var(--ts);color:var(--tc);transition:transform .3s}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .ci .ic{width:1.6rem;height:1.6rem}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .oc:hover .ci{transform:rotate(-6deg) scale(1.08)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .cb{display:grid;gap:.35rem}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .cb b{font-size:1.1rem}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .cs{color:var(--muted);line-height:1.55}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .go{grid-column:1/-1;justify-self:end;color:var(--tc);font-weight:700;transition:transform .25s}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .oc:hover .go{transform:translateX(5px)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .chs{display:flex;flex-wrap:wrap;gap:.35rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .ch{display:inline-flex;align-items:center;gap:.3rem;font-size:.8rem;font-weight:600;padding:.12rem .65rem;border-radius:99px;background:var(--tint);border:1px solid var(--line);color:var(--ink)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .ch .ic{width:.85rem;height:.85rem}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .ch.warn{background:var(--gold-soft);border-color:var(--gold)}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .ch.ok{background:var(--ok-soft);color:var(--ok)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .emo-g{color:#2DD4A3}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .emo-y{color:#F4B942}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .emo-r{color:#FF8A80}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .emo-b{color:#7FB6FF}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .emo{width:1.05em;height:1.05em;vertical-align:-.16em}
+
+/* ---------- Mis pasos ---------- */
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .mines{display:grid;gap:1rem}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .mine{display:grid;grid-template-columns:auto 1fr;gap:1rem;align-items:center;padding:1.05rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .mine b{display:flex;gap:.45rem;align-items:center}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .mine p{margin:.2rem 0 .6rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .seg{display:flex;flex-wrap:wrap;gap:3px;background:var(--tint);border:1px solid var(--line);border-radius:14px;padding:3px;width:fit-content;max-width:100%}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .seg button{border:0;background:transparent;color:var(--ink);font:inherit;font-weight:600;padding:.4rem .9rem;border-radius:11px;cursor:pointer;transition:background-color .2s}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .seg button[aria-pressed=true]{background:var(--gold);color:var(--on-gold)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .row2{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .empty{text-align:center;padding:2.4rem 1.5rem;display:grid;gap:.6rem;justify-items:center}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .empty h1{margin:0}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .empty p{margin:0;color:var(--muted);max-width:30rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .float{color:var(--gold);animation:lg-float 3s ease-in-out infinite}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .float .ic{width:3rem;height:3rem}
+
+/* ---------- Botones ---------- */
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .btn-pri,:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .btn-sec{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;border:1px solid transparent;border-radius:12px;padding:.7rem 1.2rem;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;transition:transform .2s,filter .2s,background-color .2s}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .btn-pri{background:var(--gold);color:var(--on-gold)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .btn-sec{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:inset 1px 1px 0 var(--rim-hi),inset -1px -1px 0 var(--rim-lo)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .btn-pri:hover{transform:translateY(-1px);filter:brightness(1.07)}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .btn-sec:hover{transform:translateY(-1px);background:var(--tint)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .btn-pri:active,:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .btn-sec:active{transform:scale(.97)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .btn-pri:disabled,:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .btn-sec:disabled{opacity:.45;cursor:not-allowed}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) :is(button,:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) a,:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) summary):focus-visible{outline:3px solid color-mix(in srgb,var(--gold) 70%,transparent);outline-offset:2px}
+
+/* ---------- Ficha (hoja de vidrio, cuelga de <body>) ---------- */
+body.lg-lock{overflow:hidden}
+.sheet-ov,.route-ov{position:fixed;inset:0;z-index:300;display:grid;place-items:end center;background:rgba(2,14,20,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:lg-fade .25s}
+.route-ov{place-items:center;padding:1rem;overflow:auto}
+.sheet-ov.out{opacity:0;transition:opacity .2s}@keyframes lg-fade{from{opacity:0}}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .sheet,:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .route-dialog{position:relative;color:var(--ink);background-color:var(--solid);background-image:linear-gradient(180deg,var(--gloss),transparent 40%);
+  border:1px solid var(--line);box-shadow:var(--shadow-up),inset 1px 1px 0 var(--rim-hi),inset -1px -1px 0 var(--rim-lo);
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(1.45);backdrop-filter:blur(var(--blur)) saturate(1.45)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .sheet{width:min(820px,100%);max-height:min(92dvh,920px);overflow:auto;border-radius:24px 24px 0 0;padding:clamp(1rem,3vw,1.7rem);animation:lg-up .45s cubic-bezier(.2,.9,.3,1)}
+@keyframes lg-up{from{transform:translateY(60px);opacity:0}}
+@media(min-width:800px){.sheet-ov{place-items:center;padding:1rem}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .sheet{border-radius:24px}}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .sheet section{padding:1rem 0;border-bottom:1px solid var(--line)}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .sheet section:last-of-type{border-bottom:0}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .sheet h3{margin:0 0 .4rem;font-size:1.1rem}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .sheet h3 small{font-weight:500;color:var(--muted);margin-left:.4rem}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .sheet p{margin:.2rem 0;line-height:1.55}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .x{position:absolute;right:.9rem;top:.9rem;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;z-index:2;display:grid;place-items:center}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .x:hover{background:var(--tint)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .sh-head{display:flex;gap:1rem;align-items:center;margin:.2rem 2.8rem .8rem 0}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .sh-head h2{margin:0;font-size:1.35rem;line-height:1.2}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .sh-head p{margin:.2rem 0 0}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .big-ic{width:68px;height:68px;border-radius:20px;display:grid;place-items:center;background:var(--ts);color:var(--tc);flex:none}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .big-ic .ic{width:2rem;height:2rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .gets{font-size:1.05rem;font-weight:600;display:flex;gap:.5rem;align-items:center}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .gets .ic{color:var(--gold);flex:none}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .pgb{position:relative;height:10px;border-radius:99px;background:var(--tint);border:1px solid var(--line);margin:1.8rem 0 .4rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .pgb i{position:absolute;inset:0 auto 0 0;width:var(--p);border-radius:99px;background:linear-gradient(90deg,var(--leaf),var(--gold))}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .in .pgb i{animation:lg-grow 1.2s .3s backwards}@keyframes lg-grow{from{width:0}}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .pin{position:absolute;top:-1.7rem;transform:translateX(-50%);font-size:.76rem;font-weight:700;background:var(--gold);color:var(--on-gold);padding:.05rem .55rem;border-radius:99px}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .tl-dates{display:flex;justify-content:space-between;gap:1rem;font-size:.85rem;color:var(--muted)}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .warnt{color:var(--err)}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .rdy .pgb{margin:1rem 0 .3rem}
+/* tarjetas de requisitos que se voltean */
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .rqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:.9rem;margin-top:.4rem}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .rq{display:grid;gap:.4rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .rq-card{all:unset;display:block;height:150px;perspective:900px;cursor:pointer;border-radius:16px}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .rq-card:focus-visible{outline:3px solid color-mix(in srgb,var(--gold) 70%,transparent);outline-offset:2px}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .rq-in{position:relative;display:block;width:100%;height:100%;transition:transform .6s cubic-bezier(.3,1.2,.4,1);transform-style:preserve-3d}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .rq.flip .rq-in{transform:rotateY(180deg)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .rq-f,:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .rq-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:.9rem;display:grid;align-content:center;justify-items:center;gap:.25rem;text-align:center;background:var(--tint);border:1px solid var(--line);color:var(--ink)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .rq-f i{font-style:normal;color:var(--tc)}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .rq-f i .ic{width:1.8rem;height:1.8rem}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .rq-f small{color:var(--muted)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .rq-b{transform:rotateY(180deg);background:var(--ts);font-size:.95rem}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .rq-b p{margin:0}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .have{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-weight:700;padding:.5rem;cursor:pointer;transition:background-color .2s,transform .15s;display:inline-flex;gap:.4rem;align-items:center;justify-content:center}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .have:active{transform:scale(.96)}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .have:hover{background:var(--tint)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .have[aria-pressed=true]{background:var(--ok-soft);color:var(--ok);border-color:var(--ok)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .steps{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .sp{all:unset;box-sizing:border-box;display:flex;gap:.8rem;align-items:center;width:100%;cursor:pointer;padding:.7rem .8rem;border-radius:14px;background:var(--tint);border:1px solid var(--line);transition:transform .15s,opacity .2s}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .sp:hover{transform:translateX(4px)}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .sp:focus-visible{outline:3px solid color-mix(in srgb,var(--gold) 70%,transparent)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .sp .n{flex:none;width:32px;height:32px;border-radius:50%;background:var(--tint);border:1.5px solid var(--tc);font-weight:800;display:grid;place-items:center;transition:background-color .2s}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .sp[aria-pressed=true]{opacity:.7}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .sp[aria-pressed=true] .n{background:var(--ok-soft);border-color:var(--ok)}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .sp[aria-pressed=true] span:last-child{text-decoration:line-through}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .fine{margin-top:1.1rem;font-size:.82rem;color:var(--muted)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .sh-bar{position:sticky;bottom:calc(-1 * clamp(1rem,3vw,1.7rem));margin:1rem calc(-1 * clamp(1rem,3vw,1.7rem)) calc(-1 * clamp(1rem,3vw,1.7rem));padding:.9rem clamp(1rem,3vw,1.7rem);display:flex;gap:.6rem;flex-wrap:wrap;
+  background:var(--solid);border-top:1px solid var(--line)}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .sh-bar>*{flex:1 1 180px}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .guidebox{margin-top:1rem;padding:1.1rem;border-radius:18px;animation:lg-rise .35s}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .orient-head{display:flex;gap:.85rem;align-items:center;margin-bottom:1rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .orient-head>span{width:52px;height:52px;display:grid;place-items:center;border-radius:16px;background:var(--ts,var(--tint));color:var(--gold)}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .orient-head>span .ic{width:1.7rem;height:1.7rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .orient-head div{display:grid;gap:.2rem}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .orient-head small{color:var(--muted)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .orient-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .orient-grid article{padding:1rem;border-radius:14px;background:var(--tint);border:1px solid var(--line)}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .orient-grid h4{margin:0 0 .45rem}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .orient-grid p{color:var(--muted);font-size:.95rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .orient-template{margin-top:.8rem;padding:1rem;border-radius:14px;background:var(--gold-soft);border:1px solid color-mix(in srgb,var(--gold) 55%,transparent)}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .orient-template p{margin:.4rem 0;color:var(--muted)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .orient-foot{font-size:.86rem;color:var(--muted);margin-top:.9rem;padding-top:.75rem;border-top:1px solid var(--line)}
+
+/* ---------- Orientador de ruta ---------- */
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .route-dialog{width:min(680px,100%);max-height:min(92dvh,900px);overflow:auto;padding:clamp(1.2rem,4vw,2rem);border-radius:24px}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .route-close{position:absolute;right:.9rem;top:.9rem;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.3rem;line-height:1;cursor:pointer}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .route-close:hover{background:var(--tint)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .route-progress{height:6px;border-radius:99px;background:var(--tint);overflow:hidden;margin:.2rem 2.8rem 1rem 0}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .route-progress i{display:block;height:100%;border-radius:99px;background:var(--gold);transition:width .4s}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .route-kicker{font-size:.76rem;letter-spacing:.12em;font-weight:700;color:var(--muted)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .route-dialog h2{margin:.3rem 0 1rem;font-size:1.5rem;letter-spacing:-.02em}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .route-options{display:grid;gap:.6rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .route-option,:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .route-result{display:flex;align-items:center;justify-content:space-between;gap:.8rem;text-align:left;width:100%;padding:.9rem 1rem;border-radius:14px;border:1px solid var(--line);background:var(--tint);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;transition:transform .15s,background-color .2s,border-color .2s}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .route-option:hover,:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .route-result:hover{transform:translateX(4px);border-color:var(--gold)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .route-option.chosen{background:var(--gold-soft);border-color:var(--gold)}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .route-foot{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.1rem;color:var(--muted);font-size:.88rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .route-summary{color:var(--muted);line-height:1.6;margin:0 0 1rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .route-results{display:grid;gap:.6rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .route-result{justify-content:flex-start}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .route-result>span:nth-child(2){display:grid;gap:.15rem;flex:1}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .route-result small{color:var(--muted);font-weight:500;line-height:1.45}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .route-icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--ts,var(--tint));color:var(--gold);flex:none}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .route-icon .ic{width:1.5rem;height:1.5rem}
+:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .route-disclaimer{margin:1rem 0 .6rem;font-size:.84rem;color:var(--muted)}
+
+@media(max-width:720px){
+  :is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .lg-hero{grid-template-columns:1fr;text-align:left}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .hero-mark{width:84px}
+  :is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .ghead{align-items:flex-start}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .oc{grid-template-columns:1fr}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .mine{grid-template-columns:1fr}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .orient-grid{grid-template-columns:1fr}
+  :is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .lg-tabs button{padding:.5rem .7rem}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .lg-tabs button span{font-size:.9rem}
+  .sheet-ov{padding:0}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .sheet{border-radius:22px 22px 0 0;max-height:94dvh}
+}
+@media(prefers-reduced-motion:reduce){:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .hero-mark,:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) .float{animation:none!important}:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) *,:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) *::before,:is(#view[data-mod=oportunidades],.sheet-ov,.route-ov) *::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}

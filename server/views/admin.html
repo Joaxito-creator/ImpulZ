@@ -1,0 +1,294 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel administrador</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><script src="/theme.js"></script>
+<style>
+body{background:var(--paper)}
+.side{background:linear-gradient(180deg,var(--navy),var(--navy2))}
+.side nav a{display:flex;align-items:center;gap:.6rem}
+.side nav a.on{background:color-mix(in srgb,var(--gold) 22%,transparent);color:#fff;box-shadow:inset 3px 0 0 var(--gold)}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.top{box-shadow:0 1px 8px rgba(20,52,43,.06)}
+.hero{background:linear-gradient(120deg,var(--emerald-dark),var(--navy));color:#fff;border-radius:var(--r-lg);padding:1.4rem 1.5rem;margin-bottom:1.25rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.hero h2{margin:0 0 .2rem;font-size:1.4rem}.hero p{margin:0;color:#cfe3d8}
+.hero .big{text-align:right}.hero .big b{display:block;font-size:2.2rem;line-height:1}.hero .big span{color:#cfe3d8;font-size:.85rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin-bottom:1.25rem}
+.kcard{background:var(--card);border-radius:var(--r);padding:1rem 1.1rem;display:flex;align-items:center;gap:.9rem;box-shadow:0 2px 10px rgba(20,52,43,.07);border:1px solid var(--line)}
+.kcard .ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;flex:none}
+.kcard b{display:block;font-size:1.7rem;line-height:1.1}.kcard small{color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr 1.2fr;gap:1rem;margin-bottom:1.25rem}
+@media(max-width:980px){.cols{grid-template-columns:1fr}}
+.panel{background:var(--card);border-radius:var(--r);padding:1.1rem;box-shadow:0 2px 10px rgba(20,52,43,.07);border:1px solid var(--line)}
+.panel h3{margin:0 0 .8rem;display:flex;justify-content:space-between;align-items:center}
+.panel h3 small{font-weight:400;color:var(--muted);font-size:.8rem}
+.donutbox{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+.donut{width:150px;height:150px;border-radius:50%;position:relative;flex:none;background:#e8ece4}
+.donut::after{content:"";position:absolute;inset:26px;background:var(--card);border-radius:50%}
+.donut span{position:absolute;inset:0;display:grid;place-items:center;z-index:1;text-align:center;font-size:.75rem;color:var(--muted);line-height:1.1}
+.donut span b{display:block;font-size:1.6rem;color:var(--ink)}
+.legend{display:grid;gap:.35rem;font-size:.9rem;flex:1;min-width:130px}
+.legend div{display:flex;align-items:center;gap:.5rem}.legend i{width:10px;height:10px;border-radius:3px;flex:none}.legend em{margin-left:auto;font-style:normal;font-weight:700}
+.feed{list-style:none;margin:0;padding:0;max-height:330px;overflow:auto}
+.feed li{display:flex;gap:.7rem;align-items:flex-start;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.feed li.new{animation:flash 2s}
+.feed .t{color:var(--muted);font-size:.8rem;white-space:nowrap;margin-left:auto}
+.feed .d{font-size:.92rem}
+.b{display:inline-block;padding:.1rem .6rem;border-radius:99px;font-size:.75rem;font-weight:700;white-space:nowrap}
+.empty{color:var(--muted);padding:1rem 0;text-align:center}
+table{border:0;border-radius:10px;overflow:hidden}
+thead th{background:var(--tint);font-size:.8rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+tbody tr:hover{background:var(--tint)}
+.pill::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:currentColor;margin-right:.4rem}
+.pill.up::before{animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.pill.up::before{animation:none}.feed li.new{animation:none}}
+.tabs{display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.8rem}
+.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:.3rem .85rem;font:inherit;font-size:.88rem;cursor:pointer}
+.tabs button.on{background:var(--emerald-dark);color:#fff;border-color:var(--emerald-dark)}
+.tool{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.8rem}.tool input{flex:1 1 200px;max-width:320px}
+.pager{display:flex;gap:.6rem;align-items:center;justify-content:flex-end;margin-top:.7rem;font-size:.9rem;color:var(--muted)}
+a.btn{text-decoration:none;display:inline-block}
+.sys{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-bottom:1rem}
+.sys div{background:var(--tint);border-radius:10px;padding:.7rem .9rem}.sys b{display:block;font-size:1.3rem}.sys small{color:var(--muted)}
+.mono{font-family:Consolas,monospace;font-size:.9rem}
+.big{display:flex;gap:2rem}
+.chips-note{color:var(--muted);font-size:.85rem;margin:.2rem 0 .6rem}
+body.proj .side,body.proj #moderacion,body.proj #registros,body.proj #sistema,body.proj #chips,body.proj #pauseBtn,body.proj #out,body.proj .chips-note{display:none!important}
+body.proj .shell{grid-template-columns:1fr}
+body.proj main{max-width:none;padding:1.5rem 2.5rem}
+body.proj .top h1{font-size:1.8rem}
+body.proj .hero h2{font-size:2.2rem}body.proj .hero p{font-size:1.2rem}
+body.proj .hero .big b{font-size:4rem}body.proj .hero .big span{font-size:1rem}
+body.proj .kcard b{font-size:3.2rem}body.proj .kcard small{font-size:1.15rem}body.proj .kcard .ico{width:64px;height:64px}
+body.proj .feed{max-height:none}body.proj .feed li{font-size:1.2rem;padding:.75rem 0}body.proj .feed .t{font-size:1rem}
+body.proj .panel h3{font-size:1.4rem}
+.oform{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.7rem;background:var(--tint);border-radius:var(--r);padding:1rem;margin-bottom:1rem}.oform h4{grid-column:1/-1;margin:0}
+.oform label{display:grid;gap:.25rem;font-size:.85rem;color:var(--muted)}.oform .wide{grid-column:1/-1}.oform input,.oform select,.oform textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.5rem .6rem}
+</style></head>
+<body>
+<div class="shell">
+<aside class="side"><div class="brand" style="flex-direction:column;align-items:flex-start;gap:.2rem"><img src="/logo-white.svg" alt="IMPULZ" width="170" height="68"><small style="font-weight:600;font-size:.75rem;letter-spacing:.12em;color:var(--gold);text-transform:uppercase;padding-left:.2rem">Panel admin</small></div>
+<nav aria-label="Secciones">
+<a href="#resumen" class="on"><svg class="i" viewBox="0 0 20 20"><rect x="2" y="2" width="7" height="7" rx="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5"/><rect x="2" y="11" width="7" height="7" rx="1.5"/><rect x="11" y="11" width="7" height="7" rx="1.5"/></svg>Resumen</a>
+<a href="#actividad"><svg class="i" viewBox="0 0 20 20"><path d="M2 10h4l2-6 4 12 2-6h4"/></svg>Actividad en vivo</a>
+<a href="#oportunidades"><svg class="i" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="3"/><path d="M10 10l5-4"/></svg>Oportunidades</a>
+<a href="/academia"><svg class="i" viewBox="0 0 20 20"><path d="M1 7l9-4 9 4-9 4z"/><path d="M5 9v4c0 1.5 2.2 2.5 5 2.5s5-1 5-2.5V9"/></svg>Academia (Crece)</a>
+<a href="#moderacion"><svg class="i" viewBox="0 0 20 20"><path d="M10 2l7 3v5c0 4-3 7-7 8-4-1-7-4-7-8V5z"/><path d="M7 10l2 2 4-4"/></svg>Moderacion</a>
+</nav><div class="who">Administrador</div></aside>
+<div class="content">
+<header class="top"><h1 id="ptitle">Panel de administracion</h1><div><span id="conn" class="pill">Conectando...</span> <button class="btn alt" id="projBtn">Modo proyeccion</button> <button class="btn alt" id="theme" aria-label="Cambiar tema">Tema oscuro</button> <button class="btn alt" id="out">Salir</button></div></header>
+<main>
+<section id="resumen">
+<div class="hero"><div><h2>Estado de la plataforma</h2><p id="last">Esperando actividad...</p></div>
+<div class="big"><div><b id="s-online">-</b><span>conectados ahora</span></div><div><b id="peakv">-</b><span>pico historico</span></div></div></div>
+<div class="kpis">
+<div class="kcard"><div class="ico" style="background:#dcebf7;color:#2b6cb0"><svg class="i" viewBox="0 0 20 20"><circle cx="9" cy="7" r="3.5"/><path d="M2 18c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/></svg></div><div><b id="s-users">-</b><small>Emprendedores</small></div></div>
+<div class="kcard"><div class="ico" style="background:#dff1e6;color:#0E7A5A"><svg class="i" viewBox="0 0 20 20"><path d="M3 6l7-3 7 3v8l-7 3-7-3z"/><path d="M3 6l7 3 7-3M10 9v8"/></svg></div><div><b id="s-products">-</b><small>Productos activos</small></div></div>
+<div class="kcard"><div class="ico" style="background:#fbecc4;color:#946b00"><svg class="i" viewBox="0 0 20 20"><rect x="2" y="4" width="16" height="12" rx="2"/><path d="M2 6l8 6 8-6"/></svg></div><div><b id="s-requests">-</b><small>Solicitudes de contacto</small></div></div>
+<div class="kcard"><div class="ico" style="background:#d6efee;color:#0f766e"><svg class="i" viewBox="0 0 20 20"><path d="M2 3h3l2 10h9l2-7H6"/><circle cx="8" cy="16" r="1"/><circle cx="15" cy="16" r="1"/></svg></div><div><b id="s-sales">-</b><small>Ventas registradas</small></div></div>
+</div>
+<div class="cols">
+<div class="panel"><h3>Actividad por tipo <small>ultimos 100 eventos</small></h3><div class="donutbox"><div class="donut" id="donut"><span><div><b id="dn">0</b>eventos</div></span></div><div class="legend" id="legend"></div></div></div>
+<div class="panel" id="actividad"><h3>Actividad en vivo <button class="btn alt" id="pauseBtn" aria-pressed="false">Pausar feed</button></h3><div class="tabs" id="chips"></div><p class="chips-note" id="chipsnote">Pausar solo detiene la pantalla: los eventos se siguen guardando.</p><ul class="feed" id="feed"></ul></div>
+</div></section>
+<section id="moderacion" class="panel"><h3>Moderacion de productos <small id="mcount"></small></h3>
+<div class="tool"><input id="mq" type="search" placeholder="Buscar por producto, vendedor o categoria..." aria-label="Buscar productos"></div>
+<div class="wrap"><table><thead><tr><th>#</th><th>Vendedor</th><th>Producto</th><th>Precio</th><th>Fecha</th><th>Estado</th><th></th></tr></thead><tbody id="pr"></tbody></table></div></section>
+<section id="oportunidades" class="panel" style="margin-bottom:1.25rem"><h3>Centro de Oportunidades <small>crear, editar y supervisar lo que ven los usuarios</small></h3>
+<div class="sys" id="okp"></div>
+<div class="tool"><button class="btn" id="onew">+ Nueva oportunidad</button></div>
+<form id="oform" class="oform" hidden>
+<h4 id="oftitle">Nueva oportunidad</h4>
+<label>Título<input name="title" maxlength="120" required></label>
+<label>Institución<input name="org" maxlength="80" required></label>
+<label>Tipo de apoyo<select name="tipo"><option value="dinero">Dinero</option><option value="negocio">Negocio</option><option value="clases">Clases</option><option value="venta">Dónde vender</option></select></label>
+<label>Categoría<select name="cat"><option value="apoyo">Programas de apoyo</option><option value="convocatoria">Convocatorias y concursos</option><option value="capacitacion">Capacitaciones gratuitas</option><option value="formacion">Cursos de formación</option><option value="financiamiento">Financiamiento</option><option value="formalizacion">Formalización</option><option value="productores">Pequeños productores</option></select></label>
+<label class="wide">Descripción (simple, 1 o 2 frases)<textarea name="desc" rows="2" maxlength="400" required></textarea></label>
+<label class="wide">Requisitos (uno por línea)<textarea name="reqs" rows="4" required></textarea></label>
+<label>Enlace oficial (https://...)<input name="url" type="url" required></label>
+<label>Fuente<input name="source" maxlength="80" placeholder="Ej.: gob.pe/produce"></label>
+<label>Fecha de apertura<input name="opens" type="date"></label>
+<label>Fecha de cierre (vacío = siempre abierta)<input name="closes" type="date"></label>
+<label>Última verificación<input name="verified" type="date"></label>
+<label>Dificultad<select name="level"><option>Fácil</option><option>Medio</option><option>Avanzado</option></select></label>
+<label>Costo<input name="cost" maxlength="40" value="Gratis"></label>
+<label>Icono (un emoji)<input name="icon" maxlength="4" value="⭐"></label>
+<label class="wide">¿Para quién es?<input name="who" maxlength="120"></label>
+<div class="wide tool"><button class="btn" type="submit">Guardar</button><button class="btn alt" type="button" id="ocancel">Cancelar</button><span id="omsg" class="muted" role="status"></span></div>
+</form>
+<div class="wrap"><table><thead><tr><th>Oportunidad</th><th>Consultas</th><th>En rutas</th><th>Postuladas</th><th>Verificada</th><th>Estado</th><th></th></tr></thead><tbody id="orank"></tbody></table></div>
+<p class="muted">Ordenado por consultas reales. Los cambios aparecen al instante a todos los usuarios conectados. Ocultar quita la oportunidad del Radar sin borrarla.</p></section>
+<section id="registros" class="panel" style="margin-top:1.25rem"><h3>Explorador de registros <small id="rtotal"></small></h3>
+<div class="tabs" id="rtabs"></div>
+<div class="tool"><input id="rq" type="search" placeholder="Buscar en esta tabla..." aria-label="Buscar registros"><a class="btn alt" id="rexp" href="#">Exportar CSV</a></div>
+<div class="wrap"><table><thead id="rhead"></thead><tbody id="rbody"></tbody></table></div>
+<div class="pager"><button class="btn alt" id="rprev">Anterior</button><span id="rpage"></span><button class="btn alt" id="rnext">Siguiente</button></div>
+<p class="muted">Se muestran identificadores como "Usuario #id". No se muestran nombres de usuario ni claves.</p></section>
+<section id="sistema" class="panel" style="margin-top:1.25rem"><h3>Estado del sistema <small>evidencia para la matriz de pruebas</small></h3>
+<div class="sys" id="sysbox"></div>
+<div class="tool"><button class="btn" id="bk">Crear respaldo ahora</button><button class="btn alt" id="pk">Reiniciar pico de conexiones</button></div>
+<div id="bkmsg" class="muted" role="status" style="margin:.5rem 0"></div>
+<h3 style="font-size:1rem">Respaldos recientes</h3><div id="bklist" class="muted"></div>
+<p class="muted">El pico cuenta conexiones de visitantes (cada pestana abierta suma una). Para declarar dispositivos probados, reinicien el pico antes de la prueba y anoten el valor al terminar.</p></section>
+</main></div></div>
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TYPES = { registro:['#2b6cb0','#dcebf7'], login:['#5b6b64','#e8ece4'], producto:['#0E7A5A','#dff1e6'], solicitud:['#946b00','#fbecc4'],
+  venta:['#0f766e','#d6efee'], academia:['#2b6cb0','#dcebf7'], oportunidad:['#6d28d9','#ede9fe'], detector:['#6d28d9','#ede9fe'], respuesta:['#6b46c1','#e9defa'], sistema:['#5b6b64','#e8ece4'], respaldo:['#5b6b64','#e8ece4'], exportacion:['#5b6b64','#e8ece4'], gasto:['#b45309','#fde6cf'], inventario:['#6b46c1','#e9defa'], moderacion:['#b3261e','#f9d9d6'] };
+const col = (t) => TYPES[t] || ['#5b6b64', '#e8ece4'];
+const badge = (t) => `<span class="b" style="color:${col(t)[0]};background:${col(t)[1]}">${esc(t)}</span>`;
+const when = (s) => { const d = new Date(String(s).replace(' ', 'T') + 'Z'); return isNaN(d) ? s : d.toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit', second: '2-digit' }); };
+let evs = [];
+const item = (e, isNew) => `<li class="${isNew ? 'new' : ''}">${badge(e.type)}<span class="d"><b>${e.user_id ? 'Usuario #' + e.user_id : 'Sistema'}</b> - ${esc(e.detail)}</span><span class="t">${when(e.created_at)}</span></li>`;
+const setStats = (s) => { // los numeros se animan hasta su nuevo valor
+  for (const k in s) {
+    const el = $('#s-' + k); if (!el) continue;
+    const to = Number(s[k]), from = Number(el.textContent) || 0;
+    if (!Number.isFinite(to) || from === to || matchMedia('(prefers-reduced-motion: reduce)').matches) { el.textContent = s[k]; continue; }
+    const t0 = performance.now();
+    const step = (t) => { const p = Math.min(1, (t - t0) / 500); el.textContent = Math.round(from + (to - from) * p); if (p < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
+};
+const GROUPS = { Todos: null, Registros: ['registro', 'login'], Productos: ['producto'], Solicitudes: ['solicitud', 'respuesta'], Ventas: ['venta'], Gastos: ['gasto'],
+  Inventario: ['inventario'], Academia: ['academia'], Oportunidades: ['oportunidad', 'detector'], Moderacion: ['moderacion'], Sistema: ['sistema', 'respaldo', 'exportacion'] };
+let filter = 'Todos', paused = false, pending = 0;
+const match = (e) => !GROUPS[filter] || GROUPS[filter].includes(e.type);
+function drawChips() {
+  $('#chips').innerHTML = Object.keys(GROUPS).map((g) => `<button class="${g === filter ? 'on' : ''}" data-g="${g}">${g}</button>`).join('');
+  $('#chips').querySelectorAll('button').forEach((b) => (b.onclick = () => { filter = b.dataset.g; drawChips(); drawFeed(); }));
+}
+function drawFeed(markNew) {
+  const list = evs.filter(match).slice(0, 30);
+  $('#feed').innerHTML = list.map((e, i) => item(e, markNew && i === 0 && e === evs[0])).join('')
+    || '<li class="empty">' + (evs.length ? 'No hay eventos de este tipo todavia.' : 'Aun no hay actividad. Haz una accion en la app para verla aqui.') + '</li>';
+}
+function drawStats() {
+  const counts = {}; evs.slice(0, 100).forEach((e) => (counts[e.type] = (counts[e.type] || 0) + 1));
+  const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]), total = entries.reduce((a, [, n]) => a + n, 0);
+  let acc = 0;
+  $('#donut').style.background = total ? 'conic-gradient(' + entries.map(([t, n]) => { const a = acc; acc += (n / total) * 100; return `${col(t)[0]} ${a}% ${acc}%`; }).join(',') + ')' : '#e8ece4';
+  $('#dn').textContent = total;
+  $('#legend').innerHTML = entries.map(([t, n]) => `<div><i style="background:${col(t)[0]}"></i>${esc(t)}<em>${n}</em></div>`).join('') || '<span class="muted">Sin datos todavia.</span>';
+  $('#last').textContent = evs.length ? `Ultima actividad a las ${when(evs[0].created_at)}: ${evs[0].detail}` : 'Esperando actividad...';
+}
+function draw(markNew) { drawFeed(markNew); drawStats(); }
+function pauseLabel() {
+  const b = $('#pauseBtn'); b.setAttribute('aria-pressed', paused);
+  b.textContent = paused ? (pending ? `Reanudar (${pending} nuevos)` : 'Reanudar') : 'Pausar feed';
+}
+$('#pauseBtn').onclick = () => { paused = !paused; if (!paused) { pending = 0; drawFeed(); } pauseLabel(); };
+
+// Modo proyeccion: misma informacion, en grande y sin menus (Esc para salir)
+function setProj(on) {
+  document.body.classList.toggle('proj', on);
+  $('#projBtn').textContent = on ? 'Salir de proyeccion' : 'Modo proyeccion';
+  $('#ptitle').textContent = on ? 'IMPULZ - Actividad en vivo' : 'Panel de administracion';
+  try { if (on) document.documentElement.requestFullscreen?.()?.catch(() => {}); else if (document.fullscreenElement) document.exitFullscreen(); } catch (e) { /* sin pantalla completa */ }
+}
+$('#projBtn').onclick = () => setProj(!document.body.classList.contains('proj'));
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.body.classList.contains('proj')) setProj(false); });
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('proj')) setProj(false); });
+async function get(u) { const r = await fetch(u); if (r.status === 401 || r.status === 403) location.href = '/admin/login'; return r.json(); }
+let prods = [];
+function drawProducts() {
+  const q = $('#mq').value.trim().toLowerCase();
+  const list = prods.filter((p) => !q || (p.name + ' usuario #' + p.user_id + ' ' + p.category).toLowerCase().includes(q));
+  $('#mcount').textContent = list.length + ' de ' + prods.length + ' productos';
+  $('#pr').innerHTML = list.map((p) => `<tr><td>${p.id}</td><td>Usuario #${p.user_id}</td><td>${esc(p.name)}</td><td>S/ ${p.price.toFixed(2)}</td><td>${esc(String(p.created_at || '').slice(0, 10))}</td>
+  <td>${p.status === 'active' ? '<span class="b" style="color:#0E7A5A;background:#dff1e6">Visible</span>' : '<span class="b" style="color:#b3261e;background:#f9d9d6">Oculto</span>'}</td>
+  <td><button class="btn alt" data-id="${p.id}" data-s="${p.status === 'active' ? 'hidden' : 'active'}">${p.status === 'active' ? 'Ocultar' : 'Mostrar'}</button></td></tr>`).join('')
+    || '<tr><td colspan="7" class="empty">' + (prods.length ? 'Ningun producto coincide con la busqueda.' : 'Aun no hay productos publicados.') + '</td></tr>';
+  document.querySelectorAll('#pr [data-id]').forEach((b) => (b.onclick = async () => {
+    const p = prods.find((x) => x.id === Number(b.dataset.id));
+    const msg = b.dataset.s === 'hidden' ? `¿Ocultar "${p.name}"? Dejara de verse en el Mercado y se avisara a su dueno.` : `¿Volver a mostrar "${p.name}" en el Mercado?`;
+    if (!confirm(msg)) return;
+    await fetch(`/api/admin/products/${b.dataset.id}/status`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status: b.dataset.s }) });
+    loadProducts();
+  }));
+}
+async function loadProducts() { prods = (await get('/api/admin/products')).products; drawProducts(); }
+$('#mq').oninput = drawProducts;
+document.querySelectorAll('.side nav a').forEach((a) => (a.onclick = () => { document.querySelectorAll('.side nav a').forEach((x) => x.classList.remove('on')); a.classList.add('on'); }));
+
+const RTYPES = ['usuarios', 'productos', 'solicitudes', 'ventas', 'gastos', 'inventario', 'movimientos', 'oportunidades', 'academia', 'eventos'];
+const rec = { type: 'usuarios', q: '', page: 0, total: 0 };
+const cell = (v) => (v == null ? '' : esc(v));
+async function loadRecords() {
+  $('#rtabs').innerHTML = RTYPES.map((t) => `<button class="${t === rec.type ? 'on' : ''}" data-t="${t}">${t}</button>`).join('');
+  $('#rtabs').querySelectorAll('button').forEach((b) => (b.onclick = () => { rec.type = b.dataset.t; rec.page = 0; loadRecords(); }));
+  const d = await get(`/api/admin/records/${rec.type}?q=${encodeURIComponent(rec.q)}&offset=${rec.page * 20}`);
+  rec.total = d.total;
+  const keys = d.rows.length ? Object.keys(d.rows[0]) : [];
+  $('#rhead').innerHTML = keys.length ? '<tr>' + keys.map((k) => `<th>${esc(k)}</th>`).join('') + '</tr>' : '';
+  $('#rbody').innerHTML = d.rows.map((r) => '<tr>' + keys.map((k) => `<td>${cell(r[k])}</td>`).join('') + '</tr>').join('')
+    || '<tr><td class="empty">No hay registros con ese filtro.</td></tr>';
+  const pages = Math.max(1, Math.ceil(d.total / 20));
+  $('#rtotal').textContent = d.total + ' registros';
+  $('#rpage').textContent = `Pagina ${rec.page + 1} de ${pages}`;
+  $('#rprev').disabled = rec.page === 0; $('#rnext').disabled = rec.page + 1 >= pages;
+  $('#rexp').href = `/api/admin/export/${rec.type}?q=${encodeURIComponent(rec.q)}`;
+}
+$('#rprev').onclick = () => { rec.page--; loadRecords(); };
+$('#rnext').onclick = () => { rec.page++; loadRecords(); };
+let rqT; $('#rq').oninput = (e) => { clearTimeout(rqT); rqT = setTimeout(() => { rec.q = e.target.value; rec.page = 0; loadRecords(); }, 250); };
+
+const dur = (s) => (s >= 3600 ? Math.floor(s / 3600) + ' h ' + Math.floor((s % 3600) / 60) + ' min' : Math.floor(s / 60) + ' min ' + (s % 60) + ' s');
+async function loadSystem() {
+  const d = await get('/api/admin/system');
+  $('#peakv').textContent = d.peak;
+  $('#sysbox').innerHTML = [['Pico de conexiones', d.peak], ['Conectados ahora', d.online], ['Tiempo encendido', dur(d.uptime)], ['Node.js', d.node], ['Base de datos', d.dbKb + ' KB'], ['Ultimo respaldo', d.backups[0] ? new Date(d.backups[0].date).toLocaleString('es-PE') : 'Ninguno']]
+    .map(([k, v]) => `<div><b>${esc(v)}</b><small>${k}</small></div>`).join('') +
+    `<div style="grid-column:1/-1"><small>Direcciones para otros dispositivos de la red</small><b class="mono" style="font-size:1rem">${d.ips.length ? d.ips.map(esc).join('<br>') : 'Sin red detectada'}</b></div>`;
+  $('#bklist').innerHTML = d.backups.length ? d.backups.map((b) => `<div class="mono">${esc(b.name)} - ${b.kb} KB</div>`).join('') : 'Aun no hay respaldos.';
+}
+$('#bk').onclick = async () => {
+  const b = $('#bk'); b.disabled = true; b.textContent = 'Creando respaldo...';
+  try {
+    const r = await fetch('/api/admin/backup', { method: 'POST' }); const d = await r.json();
+    $('#bkmsg').innerHTML = r.ok ? `<span class="b" style="color:#0E7A5A;background:#dff1e6">Verificado</span> ${esc(d.name)} - ${d.kb} KB - ${d.tables} tablas`
+      : `<span class="b" style="color:#b3261e;background:#f9d9d6">Error</span> ${esc(d.error)}`;
+  } catch (e) { $('#bkmsg').textContent = 'Sin conexion con el servidor.'; }
+  b.disabled = false; b.textContent = 'Crear respaldo ahora'; loadSystem();
+};
+$('#pk').onclick = async () => {
+  if (!confirm('¿Reiniciar el pico de conexiones? Se tomara como nuevo pico el numero de conectados ahora. Hazlo antes de una prueba.')) return;
+  await fetch('/api/admin/peak/reset', { method: 'POST' }); loadSystem();
+};
+const post = (u, body) => fetch(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body || {}) }).then(async (r) => { const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || 'No se pudo completar.'); return d; });
+async function loadOpps() {
+  const d = await get('/api/admin/opps'); OPPS = d.items;
+  $('#okp').innerHTML = [['Consultas', d.totals.views], ['Guardadas en rutas', d.totals.tracked], ['Requisitos marcados', d.totals.checks], ['Respuestas del detector', d.totals.game]].map(([k, v]) => `<div><b>${v}</b><small>${k}</small></div>`).join('');
+  $('#orank').innerHTML = d.items.map((o) => `<tr><td>${esc(o.icon)} ${esc(o.title)}<br><small class="muted">${esc(o.org)}${o.demo ? ' (demostración)' : ''}</small></td><td>${o.views}</td><td>${o.tracked}</td><td>${o.applied}</td>
+    <td>${o.verified ? esc(o.verified) : '<span class="b" style="color:#8a5a00;background:#fdecc8">Pendiente</span>'}</td>
+    <td>${o.hidden ? '<span class="b" style="color:#b3261e;background:#f9d9d6">Oculta</span>' : '<span class="b" style="color:#0E7A5A;background:#dff1e6">Visible</span>'}</td>
+    <td style="white-space:nowrap"><button class="btn alt" data-e="${esc(o.id)}">Editar</button> <button class="btn alt" data-v="${esc(o.id)}" data-h="${o.hidden ? 0 : 1}">${o.hidden ? 'Mostrar' : 'Ocultar'}</button> <button class="btn alt" data-d="${esc(o.id)}">Borrar</button></td></tr>`).join('');
+  const act = async (fn) => { try { await fn(); loadOpps(); } catch (e) { alert(e.message); } };
+  document.querySelectorAll('#orank [data-v]').forEach((b) => (b.onclick = () => act(() => post(`/api/admin/opps/${b.dataset.v}/visibility`, { hidden: b.dataset.h === '1' }))));
+  document.querySelectorAll('#orank [data-d]').forEach((b) => (b.onclick = () => { if (confirm('¿Borrar esta oportunidad para siempre? También se borra el avance de los usuarios en ella.')) act(() => post(`/api/admin/opps/${b.dataset.d}/delete`)); }));
+  document.querySelectorAll('#orank [data-e]').forEach((b) => (b.onclick = () => openForm(OPPS.find((x) => x.id === b.dataset.e))));
+}
+function openForm(o) {
+  const f = $('#oform'); f.reset(); f.dataset.id = o ? o.id : ''; $('#oftitle').textContent = o ? 'Editar oportunidad' : 'Nueva oportunidad'; $('#omsg').textContent = '';
+  if (o) for (const k of ['title', 'org', 'tipo', 'cat', 'desc', 'url', 'source', 'opens', 'closes', 'verified', 'level', 'cost', 'icon', 'who']) f.elements[k].value = o[k] || '';
+  if (o) f.elements.reqs.value = o.reqs.join('\n');
+  f.hidden = false; f.scrollIntoView({ behavior: 'smooth', block: 'center' }); f.elements.title.focus();
+}
+$('#onew').onclick = () => openForm(null);
+$('#ocancel').onclick = () => ($('#oform').hidden = true);
+$('#oform').onsubmit = async (e) => {
+  e.preventDefault(); const f = e.target, body = Object.fromEntries(new FormData(f)); body.id = f.dataset.id || undefined;
+  try { await post('/api/admin/opps/save', body); f.hidden = true; loadOpps(); } catch (er) { $('#omsg').textContent = er.message; $('#omsg').style.color = '#b3261e'; }
+};
+(async () => {
+  setStats(await get('/api/admin/stats'));
+  evs = (await get('/api/admin/events')).events; drawChips(); draw(); pauseLabel();
+  loadProducts(); loadOpps(); loadRecords(); loadSystem(); setInterval(loadSystem, 10000);
+  const socket = io(), c = $('#conn');
+  socket.on('connect', () => { c.textContent = 'En vivo'; c.className = 'pill up'; });
+  socket.on('disconnect', () => { c.textContent = 'Sin conexion - reintentando'; c.className = 'pill down'; });
+  socket.on('stats', setStats);
+  socket.on('event', (e) => { evs.unshift(e); if (evs.length > 300) evs.pop(); drawStats(); if (paused) { pending++; pauseLabel(); } else drawFeed(true); if (e.type === 'producto' || e.type === 'moderacion') loadProducts(); if (rec.page === 0 && !rec.q) loadRecords(); });
+})();
+$('#out').onclick = async () => { await fetch('/api/logout', { method: 'POST' }); location.href = '/admin/login'; };
+</script></body></html>

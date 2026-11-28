@@ -1,0 +1,19 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acceso administrador</title><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/style.css"><script src="/theme.js"></script></head>
+<body><header class="top"><img src="/logo.svg" alt="IMPULZ" height="40" style="height:40px;width:auto"><h1>Panel de administracion</h1></header>
+<main><h3>Acceso restringido</h3>
+<form id="f"><label>Usuario<input name="username" required autocomplete="username"></label>
+<label>Clave<input name="password" type="password" required autocomplete="current-password"></label>
+<button class="btn">Entrar</button><p id="msg" class="muted" role="alert"></p></form></main>
+<script>
+document.getElementById('f').onsubmit = async (e) => {
+  e.preventDefault(); const f = e.target, msg = document.getElementById('msg');
+  try {
+    const r = await fetch('/api/login', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:f.username.value,password:f.password.value})});
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error);
+    if (d.user.role !== 'admin') { await fetch('/api/logout',{method:'POST'}); throw new Error('Esta cuenta no tiene permisos de administrador.'); }
+    location.href = '/admin';
+  } catch (er) { msg.textContent = er.message || 'Sin conexion con el servidor.'; msg.style.color = '#b3261e'; }
+};
+</script></body></html>

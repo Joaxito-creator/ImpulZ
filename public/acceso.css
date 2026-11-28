@@ -1,0 +1,166 @@
+/* IMPULZ - página de acceso (/acceso): entrar / crear cuenta + animación del rayo y selector de módulos.
+   Usa los mismos tokens y el mismo vidrio que la landing (body.lp en landing.css).
+   La animación solo mueve `transform` y `opacity` (compositor), sin filtros ni sombras animadas. */
+
+body.ac{min-height:100vh;min-height:100dvh}
+.ac .skip:focus{z-index:100}
+
+/* ---------- Barra mínima ---------- */
+.ac-top{position:fixed;inset:0 0 auto 0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(.75rem,3vw,1.75rem);pointer-events:none}
+.ac-top>*{pointer-events:auto}
+.ac-top .lp-btn{padding:.5rem 1rem}
+
+/* Vidrio (mismo material que .lp-panel) */
+.ac-card,.ac-tabs{
+  position:relative;background-color:var(--lp-glass);background-image:linear-gradient(180deg,var(--lp-gloss),transparent 46%);
+  -webkit-backdrop-filter:blur(var(--lp-blur)) saturate(var(--lp-sat));backdrop-filter:blur(var(--lp-blur)) saturate(var(--lp-sat));
+  box-shadow:var(--lp-shadow),inset 0 1px 0 var(--lp-rim),inset 0 -1px 0 var(--lp-rim2)}
+.ac-card::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;
+  background:linear-gradient(135deg,var(--lp-rim),transparent 30%,transparent 66%,var(--lp-rim2));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+
+/* ---------- Pantalla de acceso ---------- */
+.ac-auth{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(1.5rem,6vw,5rem);align-items:center;
+  max-width:1120px;margin:0 auto;padding:76px clamp(1rem,4vw,2rem) 32px;transition:opacity .45s ease,transform .45s ease}
+.ac-auth.leaving{opacity:0;transform:scale(.97);pointer-events:none}
+
+.ac-logo{display:block;width:190px;height:76px;background:var(--lp-text);-webkit-mask:url(/logo-white.svg) left center/contain no-repeat;mask:url(/logo-white.svg) left center/contain no-repeat;transition:background-color .55s}
+.ac-brand h1{margin:1.2rem 0 1.6rem;font-size:clamp(1.9rem,3.9vw,3rem);line-height:1.08;color:var(--lp-text);max-width:15ch}
+.ac-mods-list{list-style:none;margin:0;padding:0;display:grid;gap:.85rem}
+.ac-mods-list li{display:flex;gap:.9rem;align-items:center}
+.ac-mods-list .mi{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:var(--lp-text);
+  background:color-mix(in srgb,var(--gold) 88%,transparent);color:var(--on-gold);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.8),inset 0 -6px 10px rgba(170,105,0,.2),0 0 0 1px rgba(255,255,255,.35)}
+.ac-mods-list b{display:block;color:var(--lp-text);line-height:1.25}
+.ac-mods-list small{display:block;color:var(--lp-text3);font-size:.9rem;line-height:1.3}
+
+.ac-card{border-radius:28px;padding:clamp(1.25rem,3.2vw,2.1rem);width:100%;max-width:460px;justify-self:center}
+.ac-card h2{font-size:1.6rem;color:var(--lp-text);margin:1.1rem 0 .15rem}
+.ac-sub{color:var(--lp-text3);margin:0 0 1rem;min-height:1.5em}
+
+/* Selector Entrar / Crear cuenta con píldora deslizante */
+.ac-tabs{display:grid;grid-template-columns:1fr 1fr;border-radius:16px;padding:4px;isolation:isolate}
+.ac-tabs button{position:relative;z-index:1;background:none;border:0;font:inherit;font-weight:700;color:var(--lp-text3);padding:.6rem .5rem;border-radius:12px;cursor:pointer;transition:color .25s}
+.ac-tabs button[aria-selected=true]{color:var(--lp-text)}
+.ac-tabs button:focus-visible{outline:2px solid var(--lp-ring);outline-offset:1px}
+.ac-pill{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:12px;background:var(--lp-glass3);
+  box-shadow:inset 0 1px 0 var(--lp-rim),0 6px 14px -8px rgba(0,10,16,.5);transition:transform .35s cubic-bezier(.3,.9,.3,1)}
+.ac-tabs.reg .ac-pill{transform:translateX(100%)}
+
+/* Campos */
+#ac-form label{display:block;font-weight:600;font-size:.92rem;color:var(--lp-text2);margin:0 0 .8rem}
+#ac-form .fld{position:relative;display:flex;align-items:center;margin-top:.4rem}
+#ac-form .fld>.lp-i{position:absolute;left:.95rem;color:var(--lp-text3);pointer-events:none;transition:color .2s}
+#ac-form input{width:100%;font:inherit;font-weight:400;color:var(--lp-text);background:var(--lp-inset);border:1px solid var(--line);border-radius:14px;
+  padding:.75rem 2.9rem .75rem 2.75rem;outline:0;transition:border-color .2s,box-shadow .2s}
+#ac-form input::placeholder{color:var(--lp-text3)}
+#ac-form input:focus{border-color:var(--lp-ring);box-shadow:0 0 0 3px color-mix(in srgb,var(--lp-ring) 30%,transparent)}
+#ac-form .fld:focus-within>.lp-i{color:var(--lp-text)}
+.ac-eye{position:absolute;right:.3rem;width:40px;height:40px;display:grid;place-items:center;background:none;border:0;border-radius:12px;color:var(--lp-text3);cursor:pointer}
+.ac-eye:hover{color:var(--lp-text)}
+.ac-eye:focus-visible{outline:2px solid var(--lp-ring)}
+.slotbox{display:grid;grid-template-rows:auto auto}
+.slotbox>*{grid-column:1}
+.p2slot{grid-row:1;margin:0}
+.p2slot.off{visibility:hidden}
+/* al entrar, el aviso ocupa el lugar de la 2ª clave: el recuadro no cambia de tamaño */
+.slotbox.login .ac-note{grid-row:1;align-self:center;justify-self:center;text-align:center;margin:0;padding:0 .5rem;max-width:30ch}
+.slotbox.login::after{content:"";grid-column:1;grid-row:2;min-height:calc(2.7 * .86rem + .6rem)}
+.slotbox:not(.login) .ac-note{grid-row:2}
+.ac-note{min-height:2.7em;margin:0 0 .6rem;font-size:.86rem;line-height:1.35;color:var(--lp-text3)}
+.ac-note.err{color:var(--err);font-weight:600;font-size:.93rem}
+#acGo[disabled]{opacity:.65;cursor:progress}
+#ac-form.shake{animation:acShake .45s}
+@keyframes acShake{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+
+/* ---------- Escenario de la animación ---------- */
+.ac-stage{position:fixed;inset:0;z-index:50;overflow:hidden;--bh:52vh;--ms:92px;contain:layout paint}
+.ac-stage[hidden]{display:none}
+.ac-dim{position:absolute;inset:0;background:radial-gradient(70% 60% at 50% 50%,rgba(4,9,12,.55),rgba(2,5,8,.85));opacity:0;will-change:opacity}
+.ac-center{position:absolute;left:50%;top:50%;width:0;height:0}
+
+/* Rayo real: se dibuja con trazos SVG (JS) y termina en una chispa amarilla */
+.ac-bolt{position:absolute;left:0;top:0;overflow:visible;opacity:0;will-change:opacity;pointer-events:none}
+.ac-burst{position:absolute;left:-130px;top:-130px;width:260px;height:260px;border-radius:50%;opacity:0;will-change:transform,opacity;pointer-events:none;
+  background:radial-gradient(circle,#fff 0,#FFF6C8 20%,rgba(255,206,80,.7) 42%,rgba(244,185,66,0) 70%)}
+.ac-sparks{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+.ac-sp{position:absolute;left:-1.5px;top:-9px;width:3px;height:18px;border-radius:2px;background:linear-gradient(#fff,#F4B942);opacity:0;will-change:transform,opacity}
+
+/* Logo libre (símbolo arriba, nombre abajo), sin recuadro ni textos extra */
+.ac-core{--mk:116px;--nm:54px;--cg:12px;position:absolute;left:0;top:0;width:190px;height:calc(var(--mk) + var(--cg) + var(--nm));
+  margin:calc((var(--mk) + var(--cg) + var(--nm)) / -2) 0 0 -95px;display:flex;flex-direction:column;align-items:center;gap:var(--cg);
+  transform-origin:50% calc(var(--mk) / 2);will-change:transform,opacity;filter:drop-shadow(0 6px 16px rgba(0,10,16,.35))}
+.ac-mark,.ac-name{display:block;background:var(--lp-text);transition:background-color .6s}
+.ac-mark{width:calc(var(--mk) * .697);height:var(--mk);-webkit-mask:url(/logo-mark.svg) center/contain no-repeat;mask:url(/logo-mark.svg) center/contain no-repeat}
+.ac-name{width:calc(var(--nm) * 3.02);height:var(--nm);-webkit-mask:url(/logo-name.svg) center/contain no-repeat;mask:url(/logo-name.svg) center/contain no-repeat;will-change:opacity}
+.ac-stage.intro .ac-core{opacity:0}
+.ac-stage.intro .ac-name{opacity:0}
+.ac-stage.intro .ac-mark,.ac-stage.intro .ac-name{background:#fff}
+
+/* Módulos: .ac-mod lo coloca el script; .ac-orb recibe el zoom al pasar el puntero */
+.ac-mod{position:absolute;left:0;top:0;width:var(--ms);height:var(--ms);margin:calc(var(--ms) / -2) 0 0 calc(var(--ms) / -2);border-radius:50%;
+  display:block;text-decoration:none;color:inherit;will-change:transform,opacity;-webkit-tap-highlight-color:transparent}
+.ac-stage.intro .ac-mod{opacity:0;pointer-events:none}
+.ac-orb{position:absolute;inset:0;border-radius:50%;display:grid;place-items:center;color:var(--on-gold);overflow:hidden;
+  background-color:color-mix(in srgb,var(--gold) 88%,transparent);
+  background-image:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,0) 50%),radial-gradient(80% 60% at 50% 118%,rgba(255,255,255,.32),transparent 70%);
+  box-shadow:0 14px 26px -12px color-mix(in srgb,var(--gold) 85%,transparent),inset 0 1.5px 1px rgba(255,255,255,.85),inset 0 -9px 16px rgba(170,105,0,.22),0 0 0 1px rgba(255,255,255,.38);
+  transition:transform .25s cubic-bezier(.3,.9,.3,1)}
+.ac-orb::before{content:"";position:absolute;left:14%;top:7%;width:46%;height:26%;border-radius:50%;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0));transform:rotate(-24deg)}
+.ac-orb svg{position:relative}
+.ac-mod .lp-i.xl{width:2.3rem;height:2.3rem}
+.ac-mod:hover .ac-orb,.ac-mod:focus-visible .ac-orb{transform:scale(1.1)}
+.ac-mod:active .ac-orb{transform:scale(.96)}
+.ac-mod:focus-visible{outline:none}
+.ac-mod:focus-visible .ac-orb{box-shadow:0 0 0 3px var(--lp-ring),0 14px 28px -12px rgba(0,10,16,.65)}
+.ac-mod .lab{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);white-space:nowrap;font-weight:700;font-size:.92rem;line-height:1.2;color:var(--lp-text);
+  padding:.28rem .8rem;border-radius:99px;background-color:var(--lp-glass2);box-shadow:inset 0 1px 0 var(--lp-rim),inset 0 -1px 0 var(--lp-rim2);
+  opacity:0;transition:opacity .5s ease;text-align:center}
+.ac-mod .lab em{display:block;font-style:normal;font-weight:600;font-size:.74rem;color:var(--lp-text3)}
+.ac-stage.ready .ac-mod .lab{opacity:1}
+.ac-mod.soon .ac-orb{filter:saturate(.35);opacity:.6}
+.ac-mod.soon{cursor:not-allowed}
+.ac-mod.soon:hover .ac-orb{transform:none}
+
+/* Elegir: el seleccionado crece y los demás se desvanecen */
+.ac-stage.choosing .ac-mod:not(.sel){opacity:0!important;transition:opacity .3s}
+.ac-stage.choosing .ac-mod.sel .ac-orb{transform:scale(1.3)}
+.ac-stage.choosing .ac-mod .lab{opacity:0}
+.ac-stage.choosing{pointer-events:none}
+.ac-out{position:fixed;inset:0;z-index:99;background:var(--lp-menu);opacity:0;pointer-events:none;transition:opacity .35s ease}
+.ac-out.on{opacity:1}
+
+.ac-head{position:absolute;left:0;right:0;bottom:max(20px,3vh);text-align:center;padding:0 1rem;opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease;pointer-events:none}
+.ac-stage.ready .ac-head{opacity:1;transform:none}
+.ac-head h2{font-size:clamp(1.4rem,3.4vw,2rem);color:var(--lp-text)}
+.ac-head p{color:var(--lp-text2);margin-top:.15rem}
+
+@media(max-width:860px){
+  .ac-auth{grid-template-columns:1fr;gap:1.6rem;padding-top:78px;align-content:center}
+  .ac-brand{text-align:center;display:flex;flex-direction:column;align-items:center}
+  .ac-brand h1,.ac-mods-list{display:none}
+  .ac-logo{width:170px;height:66px;-webkit-mask-position:center;mask-position:center}
+}
+@media(max-width:640px){
+  .ac-stage{--ms:64px}
+  .ac-mod .lp-i.xl{width:1.7rem;height:1.7rem}
+  .ac-mod .lab{font-size:.75rem;top:calc(100% + 8px);padding:.2rem .55rem;white-space:normal;width:96px;line-height:1.15}
+  .ac-core{--mk:84px;--nm:40px;--cg:9px;width:150px;margin-left:-75px}
+}
+@media(max-height:560px) and (orientation:landscape){.ac-head{display:none}.ac-stage{--ms:60px}}
+@media(prefers-reduced-motion:reduce){.ac-auth,.ac-pill,.ac-orb,.ac-head,.ac-mod .lab{transition:none}}
+html[data-motion=reduced] .ac-auth,html[data-motion=reduced] .ac-pill{transition:none}
+
+/* Selector de perfil: tarjetas Liquid Glass, integrado al formulario de acceso */
+.ac-type{display:grid;gap:.65rem;margin:0 0 1.05rem}
+.ac-type-option{width:100%;display:grid;grid-template-columns:42px minmax(0,1fr) 25px;align-items:center;gap:.75rem;text-align:left;padding:.78rem .85rem;border:1px solid var(--line);border-radius:17px;color:var(--lp-text);background:color-mix(in srgb,var(--lp-glass) 88%,transparent);background-image:linear-gradient(145deg,var(--lp-gloss),transparent 65%);-webkit-backdrop-filter:blur(var(--lp-blur)) saturate(var(--lp-sat));backdrop-filter:blur(var(--lp-blur)) saturate(var(--lp-sat));box-shadow:inset 0 1px 0 var(--lp-rim),0 8px 20px -16px rgba(0,10,16,.6);cursor:pointer;transition:border-color .2s,transform .2s,background-color .2s,box-shadow .2s}
+.ac-type-option:hover{transform:translateY(-1px);border-color:var(--lp-ring)}
+.ac-type-option.selected{border-color:var(--lp-ring);background-color:color-mix(in srgb,var(--lp-ring) 12%,var(--lp-glass));box-shadow:inset 0 1px 0 var(--lp-rim),0 0 0 2px color-mix(in srgb,var(--lp-ring) 20%,transparent),0 10px 22px -18px rgba(0,10,16,.7)}
+.ac-type-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:var(--on-gold);background:linear-gradient(145deg,color-mix(in srgb,var(--gold) 94%,white),var(--gold));box-shadow:inset 0 1px 1px rgba(255,255,255,.7),0 5px 12px -8px rgba(0,0,0,.5)}
+.ac-type-option b{display:block;font-size:.94rem;line-height:1.2;color:var(--lp-text)}
+.ac-type-option small{display:block;margin-top:.18rem;font-size:.78rem;line-height:1.3;color:var(--lp-text3);font-weight:450}
+.ac-type-check{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;color:transparent;border:1px solid var(--line);background:var(--lp-inset)}
+.ac-type-option.selected .ac-type-check{color:var(--on-gold);background:var(--gold);border-color:transparent}
+.ac-type-check .lp-i{width:15px;height:15px}
+.ac-type-option:focus-visible{outline:2px solid var(--lp-ring);outline-offset:3px}
+@media(max-width:640px){.ac-type-option{padding:.7rem}.ac-type-option small{font-size:.75rem}}

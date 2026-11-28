@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IMPULZ - Gestión y mercado para emprendedores</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=academy-glass-1">
+<link rel="stylesheet" href="/app-skin.css">
+<link rel="stylesheet" href="/opportunities.css">
+<meta name="theme-color" content="#0B2D39">
+<script src="/theme.js"></script>
+</head>
+<body>
+<!-- Mismo fondo de agua que la landing -->
+<div id="shader-gradient-root" class="shader-gradient-root app-bg" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <linearGradient id="gc1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--accent-lt)"/><stop offset="1" style="stop-color:var(--emerald)"/></linearGradient>
+  <linearGradient id="gc2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--gold)"/><stop offset="1" style="stop-color:var(--gold)"/></linearGradient>
+  <linearGradient id="gc3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c3)"/><stop offset="1" style="stop-color:var(--c3)"/></linearGradient>
+  <linearGradient id="gh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--emerald)"/><stop offset="1" style="stop-color:var(--accent-lt)"/></linearGradient>
+</defs></svg>
+<a class="skip" href="#main">Saltar al contenido</a>
+<div class="shell">
+  <aside class="side" data-lenis-prevent>
+    <div class="brand"><span class="brand-logo" role="img" aria-label="IMPULZ - Tecnología y código"></span></div>
+    <nav id="nav" aria-label="Principal"></nav>
+    <div class="who" id="who"></div>
+  </aside>
+  <div class="content">
+    <header class="top"><h1 id="title">Resumen</h1>
+      <span class="topbtns">
+        <span id="online" class="pill up" title="Dispositivos conectados ahora">- en línea</span>
+        <button id="theme" class="icon-btn" type="button" aria-label="Cambiar tema"></button>
+        <button id="bell" class="btn alt" hidden aria-label="Avisos">Avisos<span id="badge" hidden></span></button>
+        <span id="conn" class="pill">Conectando...</span>
+        <div id="notif" class="notif" data-lenis-prevent hidden></div>
+      </span></header>
+
+    <!-- Secciones de comunidad y Academia IMPULZ CRECE integradas en la navegación principal. -->
+    <main id="view"></main>
+
+    <!-- Secciones de gestión del negocio -->
+    <main id="biz" class="biz" hidden>
+      <div id="import-banner"></div>
+
+      <!-- PANEL -->
+      <section id="v-panel" class="view" hidden>
+        <div id="hero-panel"></div>
+        <div id="kpis" class="stats"></div>
+        <div id="ov" class="ovgrid"></div>
+      </section>
+
+      <!-- VENTAS -->
+      <section id="v-ventas" class="view" hidden>
+        <div id="d-ventas" class="detail"></div>
+        <div class="two">
+          <div>
+            <h2>Registrar venta</h2>
+            <form id="sale-form" class="card panel" novalidate>
+              <label>Fecha<input id="sd" type="date" required></label>
+              <label>Producto<select id="sp"></select></label>
+              <label id="sfree" hidden>Nombre del producto<input id="sn" maxlength="60" autocomplete="off"></label>
+              <div class="grid2">
+                <label>Cantidad<input id="sq" type="number" min="1" step="1" value="1" inputmode="numeric"></label>
+                <label>Precio unitario (S/)<input id="spr" type="number" min="0" step="0.01" inputmode="decimal"></label>
+              </div>
+              <p class="total">Total: <strong id="stotal">S/ 0.00</strong></p>
+              <button class="btn gold" type="submit">Registrar venta</button>
+            </form>
+          </div>
+          <div><h2>Ventas registradas</h2><div id="sales-sum" class="mut sumline"></div><div id="sales"></div></div>
+        </div>
+      </section>
+
+      <!-- GASTOS -->
+      <section id="v-gastos" class="view" hidden>
+        <div id="d-gastos" class="detail"></div>
+        <div class="two">
+          <div>
+            <h2>Registrar gasto</h2>
+            <form id="exp-form" class="card panel" novalidate>
+              <label>Fecha<input id="ed" type="date" required></label>
+              <label>Concepto<input id="ec" placeholder="Ej.: compra de lana" maxlength="80" autocomplete="off"></label>
+              <label>Categoría<select id="ecat"></select></label>
+              <label>Monto (S/)<input id="ea" type="number" min="0" step="0.01" inputmode="decimal"></label>
+              <button class="btn gold" type="submit">Registrar gasto</button>
+            </form>
+          </div>
+          <div><h2>Gastos registrados</h2><div id="exps-sum" class="mut sumline"></div><div id="exps"></div></div>
+        </div>
+      </section>
+
+      <!-- INVENTARIO -->
+      <section id="v-inventario" class="view" hidden>
+        <div id="d-inventario" class="detail"></div>
+        <div id="inv-alerts"></div>
+        <div class="two">
+          <div>
+            <h2 id="iform-title">Nuevo producto</h2>
+            <form id="inv-form" class="card panel" novalidate>
+              <label>Nombre<input id="in" maxlength="60" autocomplete="off"></label>
+              <div class="grid2">
+                <label>Categoría<select id="icat"></select></label>
+                <label>Cantidad inicial<input id="iq" type="number" min="0" step="1" value="0" inputmode="numeric"></label>
+                <label>Avisar si quedan<input id="im" type="number" min="0" step="1" value="3" inputmode="numeric"></label>
+                <label>Costo unitario (S/)<input id="ic" type="number" min="0" step="0.01" inputmode="decimal"></label>
+                <label>Precio de venta (S/)<input id="ip" type="number" min="0" step="0.01" inputmode="decimal"></label>
+              </div>
+              <div class="row nomg">
+                <button class="btn gold" type="submit" id="isave">Agregar producto</button>
+                <button class="btn alt" type="button" id="icancel" hidden>Cancelar</button>
+              </div>
+            </form>
+
+            <h2>Registrar movimiento</h2>
+            <form id="mov-form" class="card panel" novalidate>
+              <label>Producto<select id="mp"></select></label>
+              <div class="grid2">
+                <label>Tipo
+                  <select id="mt">
+                    <option value="entrada">Entrada (suma)</option>
+                    <option value="salida">Salida (resta)</option>
+                    <option value="ajuste">Ajuste (fija la cantidad)</option>
+                  </select></label>
+                <label>Cantidad<input id="mq" type="number" min="0" step="1" value="1" inputmode="numeric"></label>
+              </div>
+              <label>Nota (opcional)<input id="mn" placeholder="Ej.: producción del lunes" maxlength="60" autocomplete="off"></label>
+              <button class="btn gold" type="submit">Registrar movimiento</button>
+            </form>
+          </div>
+          <div><h2>Existencias</h2><div id="inv-sum" class="mut sumline"></div><div id="inv"></div></div>
+        </div>
+      </section>
+
+      <!-- COSTOS Y PRECIOS -->
+      <section id="v-calc" class="view" hidden>
+        <div id="d-costos" class="detail"></div>
+        <div class="two">
+          <div>
+            <h2>Costo de producción</h2>
+            <div class="card panel">
+              <h3>Materiales</h3>
+              <div id="mats"></div>
+              <button type="button" class="btn alt sm" id="add-mat">+ Agregar material</button>
+              <h3 style="margin-top:18px">Otros gastos (mano de obra, energía, empaque)</h3>
+              <div id="oths"></div>
+              <button type="button" class="btn alt sm" id="add-oth">+ Agregar gasto</button>
+              <div class="grid2" style="margin-top:14px">
+                <label>Unidades que salen de este lote<input id="units" type="number" min="1" step="1" value="10" inputmode="numeric"></label>
+                <label>Margen de ganancia deseado (%)<input id="margin" type="number" min="0" max="95" step="1" value="30" inputmode="numeric"></label>
+              </div>
+              <button type="button" class="btn alt sm" id="calc-reset" style="margin-top:12px">Limpiar calculadora</button>
+            </div>
+          </div>
+          <div>
+            <h2>Resultado</h2>
+            <div class="card panel" id="calc-out"></div>
+            <div class="card panel" id="apply-box">
+              <h3>Aplicar a un producto</h3>
+              <p class="mut" style="margin-top:0">Guarda el costo por unidad y el precio sugerido en un producto de tu inventario.</p>
+              <div class="row nomg"><select id="apply-to" aria-label="Producto"></select><button type="button" class="btn alt" id="apply-btn">Guardar costo y precio</button></div>
+            </div>
+            <h3>Simulador de precio de venta</h3>
+            <div class="card panel">
+              <div class="grid2">
+                <label>Precio que quiero probar (S/)<input id="simprice" type="number" min="0" step="0.01" placeholder="Vacío = sugerido" inputmode="decimal"></label>
+                <label>Unidades que espero vender<input id="simsell" type="number" min="0" step="1" value="10" inputmode="numeric"></label>
+              </div>
+              <div id="sim-out"></div>
+            </div>
+            <p class="mut">El precio sugerido usa el margen sobre el precio de venta: precio = costo ÷ (1 − margen). Son estimaciones, no asesoramiento contable.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- HISTORIAL -->
+      <section id="v-historial" class="view" hidden>
+        <div id="d-historial" class="detail"></div>
+        <div class="row sp nomg">
+          <h2>Historial de operaciones</h2>
+          <div class="row nomg">
+            <input id="hq" type="search" class="auto" placeholder="Buscar..." aria-label="Buscar en el historial">
+            <select id="hfilter" class="auto" aria-label="Filtrar">
+              <option value="">Todas</option>
+              <option value="venta">Ventas</option>
+              <option value="gasto">Gastos</option>
+              <option value="inventario">Inventario</option>
+            </select>
+            <button type="button" class="btn alt" id="hexp">Exportar CSV</button>
+            <button type="button" class="btn alt" id="hxl">Exportar Excel</button>
+          </div>
+        </div>
+        <div id="hist-sum" class="mut sumline"></div>
+        <div id="hist"></div>
+      </section>
+    </main>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/socket.io/socket.io.js"></script>
+<!-- anime.js (opcional): se sirve desde node_modules; si no está instalado, fx.js usa animaciones nativas -->
+<script src="/vendor/anime.js" onerror="this.remove()"></script>
+<script src="/xlsx.js"></script>
+<script src="/vendor/lenis.js" onerror="this.remove()"></script>
+<script src="/fx.js"></script>
+<script src="/datepicker.js"></script>
+<script>
+  // Fondo de agua (WebGL). Si no carga, queda un color liso.
+  import('/shader/shader-gradient.js').then(function () { window.mountShaderGradient && window.mountShaderGradient(document.getElementById('shader-gradient-root')); }).catch(function () {});
+</script>
+<script src="/emoji-icons.js"></script>
+<script src="/opportunities.js"></script>
+<script src="/app.js?v=academy-glass-1"></script>
+<script src="/tour.js"></script>
+</body>
+</html>

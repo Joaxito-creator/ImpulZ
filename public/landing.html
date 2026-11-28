@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IMPULZ · Vende, ordena tu negocio y aprende en un solo lugar</title>
+<meta name="description" content="IMPULZ reúne un mercado digital, herramientas de gestión y una academia para pequeños emprendedores y productores. Crea tu cuenta y publica tu primer producto.">
+<meta name="theme-color" content="#0B2D39" id="metaTheme">
+<meta property="og:title" content="IMPULZ · Ecosistema digital para pequeños emprendimientos">
+<meta property="og:description" content="Mercado digital, gestión de ventas, gastos e inventario, y academia para emprendedores.">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/landing.css">
+<script>document.documentElement.classList.add('js','lp-root')</script>
+<script src="/theme.js"></script>
+<script>
+/* Apariencia fija de la landing: paleta, estilo, esquinas y densidad no cambian (ni siquiera por lo que se guardó en la app).
+   Lo único que el visitante puede cambiar es oscuro <-> claro. Sin preferencia guardada, arranca en oscuro. */
+(function () {
+  var r = document.documentElement, t = null;
+  try { t = localStorage.getItem('theme'); } catch (e) {}
+  r.dataset.theme = t === 'light' ? 'light' : 'dark';
+  r.dataset.palette = 'impulz'; r.dataset.style = 'agua';
+  r.style.setProperty('--r', '14px'); r.style.setProperty('--r-sm', '8px'); r.style.setProperty('--r-lg', '16px'); r.style.setProperty('--dens', 1);
+})();
+</script>
+</head>
+<body class="lp">
+
+<!-- Fondo animado: /shader/shader-gradient.js (define mountShaderGradient). Fijo detrás de toda la página -->
+<div id="shader-gradient-root" class="shader-gradient-root lp-bg" aria-hidden="true"></div>
+
+<!-- Iconos SVG de la landing (se usan con <use href="#i-nombre">) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c5 0 8.5 4 10 7a15 15 0 0 1-3.1 4M6.5 6.6C4.4 8 2.9 10.2 2 12c1.5 3 5 7 10 7 1.6 0 3-.4 4.3-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+    <symbol id="i-notebook" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18M10 8h5M10 12h5"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l2-5h14l2 5"/><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M5 12v8h14v-8M10 20v-5h4v5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5M22 9v6"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2.2 2.2L15.5 11"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.7a3.5 3.5 0 0 1 0 6.6M18 14.3c2.2.7 3.5 2.7 3.5 5.7"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 3.2-2M10.7 5.1A15 15 0 0 1 22 9M2 9a15 15 0 0 1 3.6-2.5"/><path d="M12 20h.01"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<!-- ============ BARRA SUPERIOR ============ -->
+<header class="lp-nav" id="nav">
+  <div class="lp-wrap lp-nav-in">
+    <a class="lp-logo" href="#inicio" aria-label="IMPULZ, ir al inicio"><span class="lp-logo-i" role="img" aria-label="IMPULZ - Tecnología y código"></span></a>
+    <nav class="lp-links" id="links" data-lenis-prevent aria-label="Secciones de la página">
+      <a href="#problema">El problema</a>
+      <a href="#solucion">La solución</a>
+      <a href="#modulos">Módulos</a>
+      <a href="#como">Cómo funciona</a>
+      <a href="#publico">Para quién</a>
+      <a href="#preguntas">Preguntas</a>
+      <div class="lp-links-cta">
+        <a class="lp-btn gold" href="/acceso#crear" data-auth="signup">Crear cuenta</a>
+      </div>
+    </nav>
+    <div class="lp-nav-tools">
+      <button class="lp-icon-btn" id="themeBtn" type="button" aria-label="Cambiar entre tema claro y oscuro"><svg class="lp-i" id="themeIco"><use href="#i-moon"/></svg></button>
+      <button class="lp-icon-btn lp-burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="links"><svg class="lp-i"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div id="contenido" role="main">
+
+<!-- ============ INICIO ============ -->
+<section class="lp-hero" id="inicio">
+  <div class="lp-wrap lp-hero-grid">
+    <div class="lp-hero-copy">
+      <h1 class="rh">Vende, ordena tus cuentas y aprende en un solo lugar.</h1>
+      <p class="lp-lead rv">IMPULZ junta un mercado digital, herramientas de gestión y una academia para pequeños emprendedores y productores. Crea tu cuenta y empieza con tu primer producto.</p>
+      <div class="lp-cta-row rv">
+        <a class="lp-btn gold cta" href="/acceso#crear" data-auth="signup">Crear mi cuenta</a>
+      </div>
+    </div>
+
+    <!-- Logo de IMPULZ sobre una lente de vidrio líquido -->
+    <div class="lp-logo-card rv" aria-hidden="false">
+      <span class="lp-logo-i hero" role="img" aria-label="IMPULZ - Tecnología y código"></span>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============ PROBLEMA ============ -->
+<section class="lp-sec" id="problema">
+  <div class="lp-wrap lp-problem">
+    <div class="lp-problem-lead">
+      <h2 class="rh">Un buen producto no alcanza si nadie lo ve y las cuentas no cierran.</h2>
+<p class="rv">Muchos pequeños negocios tienen calidad, pero chocan con las mismas barreras: poca visibilidad, cuentas sin orden, apoyos que no conocen y poca práctica en administración. Cuando se juntan, crecer cuesta el doble.</p>
+      <p class="lp-callout rv">IMPULZ te da las herramientas para que avances por iniciativa propia.</p>
+    </div>
+    <ol class="lp-barriers">
+      <li class="rv">
+        <span class="lp-ico"><svg class="lp-i"><use href="#i-eye-off"/></svg></span>
+        <div><h3>Nadie encuentra tu producto</h3><p>Sin una vitrina digital, vender depende de que te conozcan de cerca. Los compradores interesados no saben que existes.</p></div>
+      </li>
+      <li class="rv">
+        <span class="lp-ico"><svg class="lp-i"><use href="#i-notebook"/></svg></span>
+        <div><h3>Las cuentas viven en la cabeza</h3><p>Sin registrar ventas, gastos e inventario es difícil saber cuánto cuesta producir y cuánto ganas de verdad.</p></div>
+      </li>
+      <li class="rv">
+        <span class="lp-ico gold"><svg class="lp-i"><use href="#i-compass"/></svg></span>
+        <div><h3>Las oportunidades pasan sin que te enteres</h3><p>Convocatorias, cursos gratuitos y programas de apoyo existen, pero están repartidos en muchos sitios.</p></div>
+      </li>
+      <li class="rv">
+        <span class="lp-ico blue"><svg class="lp-i"><use href="#i-book"/></svg></span>
+        <div><h3>Falta práctica, no solo teoría</h3><p>Aprender administración, precios y atención al cliente toma tiempo cuando nadie te guía paso a paso.</p></div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ SOLUCIÓN ============ -->
+<section class="lp-sec" id="solucion">
+  <div class="lp-wrap">
+    <div class="lp-head">
+      <h2 class="rh">Una sola cuenta para vender, organizar y aprender.</h2>
+<p class="rv">Cada herramienta comparte tu cuenta y tus datos. Registras una vez y lo usas en todas partes.</p>
+    </div>
+    <div class="lp-pillars">
+      <article class="lp-pillar rv">
+        <span class="lp-pillar-ico"><svg class="lp-i"><use href="#i-store"/></svg></span>
+        <h3>Vende</h3>
+        <p>Publica tus productos y deja que los compradores te encuentren y te escriban desde el mercado.</p>
+        <ul><li><svg class="lp-i"><use href="#i-check"/></svg>Productos con precio y categoría</li><li><svg class="lp-i"><use href="#i-check"/></svg>Buscador para los compradores</li><li><svg class="lp-i"><use href="#i-check"/></svg>Solicitudes de contacto en vivo</li></ul>
+      </article>
+      <article class="lp-pillar rv">
+        <span class="lp-pillar-ico"><svg class="lp-i"><use href="#i-chart"/></svg></span>
+        <h3>Organiza</h3>
+        <p>Lleva tus cuentas al día y toma decisiones con tus propios números.</p>
+        <ul><li><svg class="lp-i"><use href="#i-check"/></svg>Ventas, gastos e inventario</li><li><svg class="lp-i"><use href="#i-check"/></svg>Costos y precio justo</li><li><svg class="lp-i"><use href="#i-check"/></svg>Gráficos y exportación a Excel</li></ul>
+      </article>
+      <article class="lp-pillar rv">
+        <span class="lp-pillar-ico"><svg class="lp-i"><use href="#i-cap"/></svg></span>
+        <h3>Aprende</h3>
+        <p>Practica administración y precios con retos hechos con los datos de tu negocio.</p>
+        <ul><li><svg class="lp-i"><use href="#i-check"/></svg>Cursos cortos con retos</li><li><svg class="lp-i"><use href="#i-check"/></svg>Cuestionarios con puntaje</li><li><svg class="lp-i"><use href="#i-check"/></svg>Tu progreso se guarda solo</li></ul>
+      </article>
+    </div>
+    <div class="lp-account rv">
+      <span class="lp-pillar-ico sm"><svg class="lp-i"><use href="#i-user"/></svg></span>
+      <p><b>Una sola cuenta conecta las tres herramientas.</b> Registras una vez y todo se comparte, sin repetir información.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MÓDULOS ============ -->
+<section class="lp-sec" id="modulos">
+  <div class="lp-wrap">
+    <div class="lp-head">
+      <h2 class="rh">Cuatro módulos conectados.</h2>
+<p class="rv">Desde tu primera venta hasta el siguiente paso de tu negocio, en una sola cuenta.</p>
+    </div>
+
+    <div class="lp-mods">
+      <div class="lp-tabs rv" role="tablist" aria-label="Módulos de IMPULZ" aria-orientation="vertical" id="tabs">
+        <button role="tab" type="button" id="t-mercado" aria-controls="p-mercado" aria-selected="true" class="m-mercado"><svg class="lp-i"><use href="#i-store"/></svg><span>Mercado digital</span></button>
+        <button role="tab" type="button" id="t-gestion" aria-controls="p-gestion" aria-selected="false" tabindex="-1" class="m-negocio"><svg class="lp-i"><use href="#i-chart"/></svg><span>Gestión del negocio</span></button>
+        <button role="tab" type="button" id="t-academia" aria-controls="p-academia" aria-selected="false" tabindex="-1" class="m-academia"><svg class="lp-i"><use href="#i-cap"/></svg><span>Academia</span></button>
+        <button role="tab" type="button" id="t-oportunidades" aria-controls="p-oportunidades" aria-selected="false" tabindex="-1" class="m-soon"><svg class="lp-i"><use href="#i-compass"/></svg><span>Centro de oportunidades</span></button>
+      </div>
+
+      <div class="lp-panels rv">
+        <article role="tabpanel" id="p-mercado" aria-labelledby="t-mercado" class="lp-panel m-mercado">
+          <h3>Mercado digital</h3>
+          <p class="lp-panel-lead">El corazón de IMPULZ: un espacio donde tus productos se muestran y los compradores te contactan.</p>
+          <ul class="lp-checks">
+            <li><svg class="lp-i"><use href="#i-check"/></svg>Publica productos con nombre, descripción, precio y categoría: alimentos, artesanías, ropa, agrícola, servicios y otros.</li>
+            <li><svg class="lp-i"><use href="#i-check"/></svg>Los compradores buscan por nombre y filtran por categoría.</li>
+            <li><svg class="lp-i"><use href="#i-check"/></svg>Las solicitudes de contacto llegan a tu bandeja y te avisan al instante.</li>
+            <li><svg class="lp-i"><use href="#i-check"/></svg>Los productos nuevos aparecen en el mercado en vivo, sin recargar la página.</li>
+          </ul>
+        </article>
+
+        <article role="tabpanel" id="p-gestion" aria-labelledby="t-gestion" class="lp-panel m-negocio" hidden>
+          <h3>Gestión del negocio</h3>
+          <p class="lp-panel-lead">Las herramientas de una pequeña oficina, sin hojas de cálculo sueltas.</p>
+          <ul class="lp-checks">
+            <li><svg class="lp-i"><use href="#i-check"/></svg>Registra ventas y gastos; tu panel resume ingresos, gastos y ganancia.</li>
+            <li><svg class="lp-i"><use href="#i-check"/></svg>Controla el inventario con entradas, salidas y alertas cuando queda poco stock.</li>
+            <li><svg class="lp-i"><use href="#i-check"/></svg>Calcula el costo de producir y el precio sugerido, y simula distintos precios.</li>
+            <li><svg class="lp-i"><use href="#i-check"/></svg>Gráficos por periodo (7 días a 12 meses) y un historial completo de operaciones.</li>
+            <li><svg class="lp-i"><use href="#i-check"/></svg>Exporta tus datos a Excel (.xlsx) o CSV cuando los necesites.</li>
+          </ul>
+        </article>
+
+        <article role="tabpanel" id="p-academia" aria-labelledby="t-academia" class="lp-panel m-academia" hidden>
+          <h3>Academia para emprendedores</h3>
+          <p class="lp-panel-lead">Aprender haciendo: cada lección te pide un reto con los números de tu propio negocio.</p>
+          <ul class="lp-checks">
+            <li><svg class="lp-i"><use href="#i-check"/></svg>Cursos cortos, como “Pon el precio justo”, con lecciones prácticas.</li>
+            <li><svg class="lp-i"><use href="#i-check"/></svg>Retos que te llevan directo a la herramienta donde aplicarlos.</li>
+            <li><svg class="lp-i"><use href="#i-check"/></svg>Cuestionarios con tu mejor puntaje y retroalimentación al responder.</li>
+            <li><svg class="lp-i"><use href="#i-check"/></svg>Barra de progreso para retomar cada curso donde lo dejaste.</li>
+          </ul>
+        </article>
+
+        <article role="tabpanel" id="p-oportunidades" aria-labelledby="t-oportunidades" class="lp-panel m-soon" hidden>
+          <h3>Centro de oportunidades</h3>
+          <p class="lp-panel-lead">Un solo lugar para encontrar apoyos y dar los pasos para formalizar tu negocio.</p>
+          <ul class="lp-checks">
+            <li><svg class="lp-i"><use href="#i-check"/></svg>Programas de apoyo, convocatorias y capacitaciones con buscador y filtros por tipo.</li>
+            <li><svg class="lp-i"><use href="#i-check"/></svg>Requisitos, fechas de apertura y cierre, y enlaces oficiales.</li>
+            <li><svg class="lp-i"><use href="#i-check"/></svg>Una ruta por etapas para formalizar, con listas de requisitos que marcas a tu ritmo.</li>
+            <li><svg class="lp-i"><use href="#i-check"/></svg>Conceptos básicos explicados en lenguaje simple y favoritos para seguir lo que te interesa.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CÓMO FUNCIONA ============ -->
+<section class="lp-sec" id="como">
+  <div class="lp-wrap lp-how">
+    <div class="lp-head left">
+      <h2 class="rh">De cero a tu primera venta en cuatro pasos.</h2>
+<p class="rv">Solo necesitas un usuario y una clave.</p>
+    </div>
+    <ol class="lp-steps" id="steps">
+      <li class="rv"><span class="lp-step-n">1</span><div><h3>Crea tu cuenta</h3><p>Elige un usuario y una clave. En el mercado se muestra “Emprendedor” con un número, para cuidar tu privacidad.</p></div></li>
+      <li class="rv"><span class="lp-step-n">2</span><div><h3>Ordena tu negocio</h3><p>Carga tus productos en el inventario, anota ventas y gastos, y calcula tus precios.</p></div></li>
+      <li class="rv"><span class="lp-step-n">3</span><div><h3>Publica y recibe contactos</h3><p>Sube tus productos al mercado. Cuando alguien se interese, te llega un aviso en vivo.</p></div></li>
+      <li class="rv"><span class="lp-step-n">4</span><div><h3>Aprende y ajusta</h3><p>Mira tus gráficos, haz los retos de la Academia y mejora tus precios con tus propios números.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ PARA QUIÉN ============ -->
+<section class="lp-sec" id="publico">
+  <div class="lp-wrap">
+    <div class="lp-head">
+      <h2 class="rh">Hecho para quienes venden y para quienes compran.</h2>
+    </div>
+    <div class="lp-who">
+      <article class="lp-who-side rv">
+        <span class="lp-pillar-ico"><svg class="lp-i"><use href="#i-user"/></svg></span>
+        <h3>Emprendedores y productores</h3>
+        <p>Con una cuenta registras tu negocio, publicas tu catálogo, atiendes solicitudes y usas las herramientas de gestión y la Academia.</p>
+      </article>
+      <article class="lp-who-side rv">
+        <span class="lp-pillar-ico"><svg class="lp-i"><use href="#i-search"/></svg></span>
+        <h3>Compradores</h3>
+        <p>Descubre productos de pequeños emprendedores y contacta directamente a quien los hace, sin intermediarios.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONFIANZA ============ -->
+<section class="lp-sec lp-trust-sec" id="confianza">
+  <div class="lp-wrap lp-trust">
+    <div class="lp-trust-ods">
+      <h2 class="rh">Todo lo que puedes hacer con IMPULZ.</h2>
+      <p class="rv">Herramientas pensadas para que los pequeños negocios vendan, se ordenen y aprendan en un solo lugar.</p>
+    </div>
+    <div class="lp-can">
+      <article class="lp-pillar lp-cantile rv">
+        <span class="lp-pillar-ico"><svg class="lp-i"><use href="#i-store"/></svg></span>
+        <h3>Vende en el mercado</h3>
+        <p>Publica tus productos y recibe solicitudes de contacto de compradores.</p>
+      </article>
+      <article class="lp-pillar lp-cantile rv">
+        <span class="lp-pillar-ico"><svg class="lp-i"><use href="#i-notebook"/></svg></span>
+        <h3>Ordena tu negocio</h3>
+        <p>Registra ventas, gastos e inventario y mira tus resultados en gráficos.</p>
+      </article>
+      <article class="lp-pillar lp-cantile rv">
+        <span class="lp-pillar-ico"><svg class="lp-i"><use href="#i-calc"/></svg></span>
+        <h3>Calcula tu precio</h3>
+        <p>Obtén el precio sugerido a partir de tus costos y de la ganancia que quieres.</p>
+      </article>
+      <article class="lp-pillar lp-cantile rv">
+        <span class="lp-pillar-ico"><svg class="lp-i"><use href="#i-cap"/></svg></span>
+        <h3>Aprende practicando</h3>
+        <p>Cursos cortos con retos y cuestionarios que usan tus propios números.</p>
+      </article>
+      <article class="lp-pillar lp-cantile rv">
+        <span class="lp-pillar-ico"><svg class="lp-i"><use href="#i-bolt"/></svg></span>
+        <h3>Entérate al instante</h3>
+        <p>Los productos nuevos y las solicitudes aparecen en vivo, sin recargar.</p>
+      </article>
+      <article class="lp-pillar lp-cantile rv">
+        <span class="lp-pillar-ico"><svg class="lp-i"><use href="#i-download"/></svg></span>
+        <h3>Llévate tus datos</h3>
+        <p>Exporta tus gráficos, ventas y gastos a Excel, y el historial a CSV.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PREGUNTAS ============ -->
+<section class="lp-sec" id="preguntas">
+  <div class="lp-wrap lp-faq-wrap">
+    <div class="lp-head left"><h2 class="rh">Preguntas frecuentes</h2>
+<p class="rv">Lo que suelen preguntar antes de crear su cuenta.</p></div>
+    <div class="lp-faq">
+      <details class="rv"><summary>¿Qué necesito para empezar?<svg class="lp-i"><use href="#i-chevron"/></svg></summary><div><p>Solo un usuario y una clave. Con tu cuenta usas el mercado, la gestión del negocio y la Academia.</p></div></details>
+      <details class="rv"><summary>¿Cómo me encuentran los compradores?<svg class="lp-i"><use href="#i-chevron"/></svg></summary><div><p>Publicas tus productos con nombre, descripción, precio y categoría. Los compradores buscan y filtran en el mercado, y te escriben con una solicitud de contacto que te llega al instante.</p></div></details>
+      <details class="rv"><summary>¿Quién ve mis ventas, gastos e inventario?<svg class="lp-i"><use href="#i-chevron"/></svg></summary><div><p>Solo tú. Tu información de gestión vive en tu cuenta. En el mercado se muestra el producto y un identificador como “Emprendedor #12”.</p></div></details>
+      <details class="rv"><summary>¿Cómo calcula IMPULZ el precio sugerido?<svg class="lp-i"><use href="#i-chevron"/></svg></summary><div><p>Con el costo del lote, las unidades y la ganancia que eliges, usando la fórmula costo por unidad ÷ (1 − margen). Puedes ajustar los datos y simular precios distintos.</p></div></details>
+      <details class="rv"><summary>¿Puedo llevarme mis datos?<svg class="lp-i"><use href="#i-chevron"/></svg></summary><div><p>Sí. Exporta tus gráficos, ventas, gastos y movimientos a Excel (.xlsx), y el historial también a CSV.</p></div></details>
+      <details class="rv"><summary>¿Qué puedo aprender en la Academia?<svg class="lp-i"><use href="#i-chevron"/></svg></summary><div><p>Cursos cortos, como “Pon el precio justo”, con lecciones, retos que haces con los números de tu negocio, cuestionarios con tu mejor puntaje y una barra de progreso para retomar donde lo dejaste.</p></div></details>
+      <details class="rv"><summary>¿Funciona en el celular?<svg class="lp-i"><use href="#i-chevron"/></svg></summary><div><p>Sí. La interfaz se adapta a pantallas pequeñas, y desde otros dispositivos de la misma red entras con la dirección del servidor.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LLAMADA FINAL ============ -->
+<section class="lp-final" id="empieza">
+  <div class="lp-wrap">
+   <div class="lp-final-card rv">
+    <h2 class="rh">Empieza con un producto y un número.</h2>
+<p class="rv">Crea tu cuenta, calcula tu primer precio y publícalo en el mercado.</p>
+    <div class="lp-cta-row center">
+      <a class="lp-btn gold cta" href="/acceso#crear" data-auth="signup">Crear mi cuenta</a>
+    </div>
+   </div>
+  </div>
+</section>
+
+</div>
+
+<!-- ============ PIE ============ -->
+<footer class="lp-foot">
+  <div class="lp-wrap">
+    <div class="lp-foot-card">
+      <span class="lp-logo-i foot" role="img" aria-label="IMPULZ - Tecnología y código"></span>
+      <p>Vende, organiza y aprende.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/vendor/lenis.js"></script>
+<script src="/landing.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <base href="/academia/">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050608">
+  <meta name="description" content="IMPULZ CRECE: laboratorio interactivo para crear y hacer crecer emprendimientos.">
+  <title>IMPULZ CRECE · Academia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>if (new URLSearchParams(location.search).has("embed")) document.documentElement.classList.add("academy-embedded");</script>
+  <link rel="stylesheet" href="styles.css?v=integrated-1">
+  <meta name="color-scheme" content="dark">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="IMPULZ Academia, inicio" data-nav="inicio">
+        <img class="brand-logo-img" src="impulz-logo.png" alt="ImpulZ Tecnología y Código"><span class="brand-copy"><strong>IMPULZ</strong><small>CRECE · ACADEMIA</small></span>
+      </a>
+      <div class="side-label">TU ESPACIO DE CRECIMIENTO</div>
+      <nav class="side-nav" id="tabs" aria-label="Navegación principal">
+        <button class="nav-item active" data-tab="inicio"><span class="nav-icon">⌂</span><span>Inicio</span></button>
+        <button class="nav-item" data-tab="plan"><span class="nav-icon">◈</span><span>Mi negocio</span></button>
+        <button class="nav-item" data-tab="cursos"><span class="nav-icon">▤</span><span>Clases</span><span class="nav-count">12</span></button>
+        <button class="nav-item" data-tab="retos"><span class="nav-icon">◇</span><span>Retos</span><span class="nav-count">10</span></button>
+        <button class="nav-item" data-tab="creativa"><span class="nav-icon">✦</span><span>ImpulZ IA</span></button>
+        <button class="nav-item" data-tab="mensajes"><span class="nav-icon">✉</span><span>Mensajes</span></button>
+        <button class="nav-item" data-tab="perfil"><span class="nav-icon">◎</span><span>Mi perfil</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <button class="learner-logout" id="learnerLogout" type="button"><span aria-hidden="true">↪</span> Cerrar sesión</button>
+        <a class="learner-logout" href="/acceso#modulos" style="text-decoration:none;margin-top:8px"><span aria-hidden="true">⌂</span> Volver a IMPULZ</a>
+        <div class="side-footer"><span class="status-dot"></span> Espacio de aprendizaje</div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menú">☰</button>
+        <div class="breadcrumb"><span>IMPULZ</span><b>/</b><strong id="crumb">Inicio</strong></div>
+        <div class="topbar-right"><span class="live-dot"></span><span class="topbar-caption">Aprende. Experimenta. Crece.</span><div class="top-avatar">I</div></div>
+      </header>
+      <main id="vista" tabindex="-1"></main>
+      <footer class="page-footer">IMPULZ CRECE · ImpulZ Tecnología y Código <span>Aprender también es hacer crecer tu negocio.</span></footer>
+    </div>
+  </div>
+  <div id="adminRoot"></div>
+  <div id="authRoot"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="crece-bridge.js?v=38i"></script>
+  <script>
+    (() => {
+      if (!new URLSearchParams(location.search).has('embed')) return;
+      let scheduled = false;
+      const sendHeight = () => {
+        if (scheduled) return;
+        scheduled = true;
+        requestAnimationFrame(() => {
+          scheduled = false;
+          parent.postMessage({ type: 'impulz:academy-height', height: Math.ceil(document.documentElement.scrollHeight) }, location.origin);
+        });
+      };
+      window.addEventListener('load', sendHeight);
+      window.addEventListener('resize', sendHeight);
+      new MutationObserver(sendHeight).observe(document.body, { childList: true, subtree: true, attributes: true });
+      window.addEventListener('message', (event) => { if (event.origin === location.origin && event.data?.type === 'impulz:academy-resize-request') sendHeight(); });
+    })();
+  </script>
+</body>
+</html>

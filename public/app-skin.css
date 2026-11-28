@@ -1,0 +1,167 @@
+/* IMPULZ - apariencia de la aplicación (/app).
+   Mismo fondo de agua que la landing (shader/shader-gradient.js) y el mismo vidrio, pero liviano: desenfoque moderado, sin refracción
+   y sin brillos que sigan al puntero. La apariencia es fija; solo cambia oscuro <-> claro (html[data-theme]).
+   theme.js pone data-style="agua", así que las reglas de style.css que dependen de otros estilos no se aplican. */
+
+/* ---------- Colores por tema (los mismos de la landing) ---------- */
+html[data-style=agua]{
+  --ink:#EAF8F8;--muted:#B9CFD8;--leaf:#5FE3C0;--ok:#5FE3C0;--err:#FF9A90;--btn:#2DD4A3;--btn-ink:#06222A;
+  --paper:#0B2D39;--card:rgba(255,255,255,.075);--tint:rgba(255,255,255,.08);--line:rgba(255,255,255,.17);
+  --field:rgba(0,18,26,.4);--solid:#0E3342;--veil:rgba(3,20,28,.46);--rim:rgba(255,255,255,.2);
+  --gold-soft:rgba(244,185,66,.17);--ok-soft:rgba(45,212,163,.17);
+  --shadow:0 18px 40px -28px rgba(0,10,16,.8);--shadow-up:0 24px 46px -26px rgba(0,10,16,.9);
+  --side-bg:rgba(3,22,30,.5);--blur:18px;--gloss:rgba(255,255,255,.14);--rim-hi:rgba(255,255,255,.55);--rim-lo:rgba(255,255,255,.16);color-scheme:dark;background:#0B2D39;
+}
+html[data-style=agua][data-theme=light]{
+  --ink:#082A35;--muted:#41606D;--leaf:#0A6B56;--ok:#0A6B56;--err:#B3261E;--btn:#0E7A5A;--btn-ink:#fff;
+  --paper:#E2F6F4;--card:rgba(255,255,255,.5);--tint:rgba(255,255,255,.55);--line:rgba(8,42,53,.16);
+  --field:rgba(255,255,255,.72);--solid:#F2FBFA;--veil:rgba(238,251,250,.5);--rim:rgba(255,255,255,.85);
+  --gold-soft:rgba(244,185,66,.28);--ok-soft:rgba(14,122,90,.13);
+  --shadow:0 18px 40px -28px rgba(6,70,84,.45);--shadow-up:0 24px 46px -26px rgba(6,70,84,.55);
+  --side-bg:rgba(255,255,255,.55);--gloss:rgba(255,255,255,.6);--rim-hi:rgba(255,255,255,.98);--rim-lo:rgba(255,255,255,.7);color-scheme:light;background:#E2F6F4;
+}
+@media(prefers-reduced-transparency:reduce){html[data-style=agua]{--blur:0px;--card:var(--solid);--side-bg:var(--solid);--gloss:transparent}}
+
+/* ---------- Fondo ---------- */
+.app-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:#0B2D39}
+html[data-theme=light] .app-bg{background:#E2F6F4}
+.app-bg::after{content:"";position:absolute;inset:0;background:var(--veil);pointer-events:none}
+.app-bg canvas{width:100%!important;height:100%!important;display:block}
+.app-bg[data-shader=fallback]{background:radial-gradient(60% 50% at 80% 10%,#087E8B,transparent 70%),radial-gradient(50% 50% at 10% 90%,#073B4C,transparent 70%),#0B2D39}
+html[data-theme=light] .app-bg[data-shader=fallback]{background:radial-gradient(60% 50% at 80% 10%,#63CBC6,transparent 70%),radial-gradient(50% 50% at 10% 90%,#A6DDDD,transparent 70%),#E2F6F4}
+html[data-style=agua] body{background:transparent;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif}
+
+/* ---------- Scroll suave (Lenis) ---------- */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+
+/* ---------- Superficies de vidrio líquido (siempre activo) ----------
+   Relleno translúcido + brillo en la parte alta + desenfoque saturado + luz en el borde (arriba-izquierda y abajo-derecha). */
+html[data-style=agua] .card,html[data-style=agua] .panel,html[data-style=agua] .pbar,html[data-style=agua] .authwrap form.card,html[data-style=agua] .hero,html[data-style=agua] .item,html[data-style=agua] table,html[data-style=agua] .icon-btn,html[data-style=agua] .btn.alt{
+  background-color:var(--card);background-image:linear-gradient(180deg,var(--gloss),transparent 46%);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow),inset 1px 1px 0 var(--rim-hi),inset -1px -1px 0 var(--rim-lo);
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(1.45);backdrop-filter:blur(var(--blur)) saturate(1.45);
+}
+html[data-style=agua] .item{box-shadow:inset 1px 1px 0 var(--rim-hi),inset -1px -1px 0 var(--rim-lo)}
+html[data-style=agua] table{overflow:hidden}
+html[data-style=agua] th,html[data-style=agua] td{border-bottom-color:var(--line)}
+html[data-style=agua] .card.empty-state{box-shadow:inset 1px 1px 0 var(--rim-hi),inset -1px -1px 0 var(--rim-lo)}
+html[data-style=agua] .card.fresh{animation:none;box-shadow:var(--shadow),0 0 0 3px var(--gold)}
+
+/* Encabezado */
+html[data-style=agua] .top{background-color:var(--side-bg);background-image:linear-gradient(180deg,var(--gloss),transparent 80%);border-bottom:1px solid var(--line);box-shadow:inset 0 -1px 0 var(--rim-lo),inset 0 1px 0 var(--rim-hi);-webkit-backdrop-filter:blur(var(--blur)) saturate(1.45);backdrop-filter:blur(var(--blur)) saturate(1.45)}
+html[data-style=agua] .top h1{font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.02em}
+
+/* Barra lateral */
+html[data-style=agua] .side{background-color:var(--side-bg);background-image:linear-gradient(90deg,var(--gloss),transparent 70%);color:var(--ink);border-right:1px solid var(--line);box-shadow:inset -1px 0 0 var(--rim-lo),inset 1px 0 0 var(--rim-hi);-webkit-backdrop-filter:blur(var(--blur)) saturate(1.45);backdrop-filter:blur(var(--blur)) saturate(1.45)}
+html[data-style=agua] .brand{padding:.4rem .5rem .2rem}
+.brand-logo{display:block;width:100%;max-width:212px;height:84px;background:var(--ink);-webkit-mask:url(/logo-white.svg) left center/contain no-repeat;mask:url(/logo-white.svg) left center/contain no-repeat}
+html[data-style=agua] .side nav button,html[data-style=agua] .side nav a{color:var(--ink);border-radius:10px}
+html[data-style=agua] .side nav button:hover,html[data-style=agua] .side nav a:hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+html[data-style=agua] .side nav button.on{background:var(--gold);color:var(--on-gold);animation:none}
+html[data-style=agua] .side nav button:hover{transform:none}
+html[data-style=agua] .side .grp{color:var(--leaf)}
+html[data-style=agua] .who{color:var(--muted)}
+html[data-style=agua] .side nav a.navhome{border-top-color:var(--line)}
+html[data-style=agua] .cnt{color:#fff}
+
+/* Resumen superior con degradado: ahora vidrio plano */
+html[data-style=agua] .hero{color:var(--ink)}
+html[data-style=agua] .hero p{color:var(--muted)}
+html[data-style=agua] .hero .heroact .btn.alt{background:var(--card);color:var(--ink);border-color:var(--line)}
+html[data-style=agua] .hero img{filter:none}
+html[data-theme=light] .hero img,html[data-theme=light] .authhead img{filter:brightness(0);opacity:.85}
+html[data-style=agua] .authwrap .authhead{background:var(--card);border:1px solid var(--line);border-bottom:0;-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur))}
+html[data-style=agua] .authwrap .authhead img{width:200px}
+
+/* Controles */
+html[data-style=agua] input,html[data-style=agua] select,html[data-style=agua] textarea{background:var(--field);border-color:var(--line);color:var(--ink)}
+html[data-style=agua] input:focus,html[data-style=agua] select:focus,html[data-style=agua] textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 45%,transparent)}
+html[data-style=agua] input[type=range]{background:transparent;border:0;accent-color:var(--btn)}
+html[data-style=agua] input[type=checkbox],html[data-style=agua] input[type=radio]{accent-color:var(--btn)}
+html[data-style=agua] .btn{transition:transform .2s ease,box-shadow .2s,background-color .2s,filter .2s}
+html[data-style=agua] .btn:hover{transform:translateY(-1px);box-shadow:none;filter:brightness(1.07)}
+html[data-style=agua] .btn:active{transform:scale(.97)}
+html[data-style=agua] .btn.alt{color:var(--ink)}
+html[data-style=agua] .btn.alt:hover{background-color:var(--tint)}
+html[data-style=agua] .btn.gold{background:var(--gold);color:var(--on-gold)}
+html[data-style=agua] .seg2 button{background:var(--card);color:var(--ink);border-color:var(--line)}
+html[data-style=agua] .seg2 button.on{background:var(--btn);color:var(--btn-ink)}
+
+/* Botón de tema: solo el icono, igual que en la landing */
+.icon-btn{display:inline-grid;place-items:center;width:40px;height:40px;padding:0;border-radius:12px;color:var(--ink);cursor:pointer;transition:background-color .2s}
+.icon-btn:hover{background-color:var(--tint)}
+.icon-btn .ic{width:1.25rem;height:1.25rem;stroke-width:1.8;vertical-align:0}
+
+/* Avisos, globos y guía */
+html[data-style=agua] .notif,html[data-style=agua] .tour-tip{background:var(--solid);border-color:var(--line);color:var(--ink);box-shadow:var(--shadow-up)}
+html[data-style=agua] .nitem{background:transparent;color:var(--ink);border-bottom-color:var(--line)}
+html[data-style=agua] .nitem.unread{background:var(--gold-soft)}
+html[data-style=agua] .flag,html[data-style=agua] .cnt,html[data-style=agua] #badge{color:#fff}
+html[data-style=agua] .flag::after,html[data-style=agua] .okb::after{background:var(--solid);color:var(--ink);border:1px solid var(--line)}
+html[data-style=agua] .flag{animation:none}
+html[data-style=agua] .tour-dots i.on{background:var(--btn)}
+html[data-style=agua] .tour-spot{box-shadow:0 0 0 9999px rgba(2,14,20,.7),0 0 0 3px var(--gold)}
+html[data-style=agua] .tour-spot.none{box-shadow:0 0 0 9999px rgba(2,14,20,.7)}
+html[data-style=agua] .alert,html[data-style=agua] .banner{background:var(--gold-soft);border-color:var(--gold)}
+html[data-style=agua] .pill{background:var(--gold);color:var(--on-gold)}
+html[data-style=agua] .prog{background:var(--tint)}
+html[data-style=agua] .card.ov{transition:transform .25s ease,box-shadow .25s}
+html[data-style=agua] .card.ov:hover{transform:translateY(-3px)}
+html[data-style=agua] .card.ov:active{transform:none}
+html[data-style=agua] .grid>.card:hover{transform:translateY(-2px)}
+
+/* Móvil: la barra lateral pasa arriba */
+@media(max-width:760px){
+  html[data-style=agua] .side{border-right:0;border-bottom:1px solid var(--line)}
+  .brand-logo{height:60px;max-width:150px}
+}
+@media(prefers-reduced-motion:reduce){html.lenis{scroll-behavior:auto}}
+
+/* ---------- Calendario (datepicker.js): grande, de vidrio y con el tema de la página ---------- */
+input.dp-input{cursor:pointer;padding-right:2rem!important;min-width:9.5rem;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23B9CFD8' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2.5'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right .55rem center;background-size:1.1rem}
+html[data-theme=light] input.dp-input{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2341606D' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2.5'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E")}
+.dp-back{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:1rem;background:rgba(2,14,20,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.dp-back.show{display:flex;animation:dp-fade .22s ease both}
+.dp-back.out{animation:dp-fade .2s ease reverse both}
+.dp{width:min(440px,100%);padding:clamp(1rem,3vw,1.5rem);border-radius:28px;color:var(--ink);font-size:1.05rem;
+  background-color:var(--solid);background-image:linear-gradient(180deg,var(--gloss),transparent 46%);
+  border:1px solid var(--line);box-shadow:var(--shadow-up),inset 1px 1px 0 var(--rim-hi),inset -1px -1px 0 var(--rim-lo);
+  -webkit-backdrop-filter:blur(var(--blur)) saturate(1.45);backdrop-filter:blur(var(--blur)) saturate(1.45);animation:dp-pop .38s cubic-bezier(.16,1,.3,1) both}
+.dp-back.out .dp{animation:dp-pop .2s ease reverse both}
+@keyframes dp-fade{from{opacity:0}to{opacity:1}}
+@keyframes dp-pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.dp-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:1rem}
+.dp-title{display:flex;gap:.4rem;flex:1;justify-content:center}
+.dp-title select{width:auto;font-size:1.05rem;font-weight:700;padding:.45rem .6rem;border-radius:12px;cursor:pointer}
+.dp-nav{width:46px;height:46px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:1.6rem;line-height:1;cursor:pointer;transition:background-color .2s,transform .2s}
+.dp-nav:hover:not(:disabled){background:var(--tint);transform:translateY(-1px)}
+.dp-nav:disabled{opacity:.35;cursor:not-allowed}
+.dp-week,.dp-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:.3rem}
+.dp-week span{text-align:center;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:.2rem 0 .5rem}
+.dp-day{aspect-ratio:1;min-height:44px;border-radius:14px;border:1px solid transparent;background:transparent;color:var(--ink);font:inherit;font-weight:600;font-size:1.05rem;cursor:pointer;transition:background-color .15s,transform .15s,box-shadow .15s}
+.dp-day:hover:not(:disabled){background:var(--tint);transform:scale(1.07)}
+.dp-day.in{background:var(--tint);border-radius:6px}
+.dp-day.edge-l{border-radius:14px 6px 6px 14px}.dp-day.edge-r{border-radius:6px 14px 14px 6px}
+.dp-day.today{border-color:var(--muted)}
+.dp-day.sel{background:var(--btn);color:var(--btn-ink);border-color:transparent;box-shadow:0 8px 18px -10px var(--btn);border-radius:14px}
+.dp-day:disabled{opacity:.28;cursor:not-allowed}
+.dp-day:focus-visible,.dp-nav:focus-visible,.dp-btn:focus-visible{outline:3px solid color-mix(in srgb,var(--gold) 70%,transparent);outline-offset:2px}
+.dp-foot{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--line)}
+.dp-sel{font-size:.95rem;color:var(--muted);font-weight:600}
+.dp-btn{padding:.55rem 1rem;margin-left:.4rem;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;transition:background-color .2s}
+.dp-btn:hover{background:var(--tint)}
+.dp-btn[data-dp=today]{background:var(--gold);color:var(--on-gold);border-color:transparent}
+@media(max-width:420px){.dp-day{min-height:40px;font-size:1rem}}
+@media(prefers-reduced-motion:reduce){.dp,.dp-back{animation:none!important}}
+html[data-motion=reduced] .dp,html[data-motion=reduced] .dp-back{animation:none!important}
+
+/* ---------- Regla 60-30-10: el color de marca (dorado) solo en lo que se toca ---------- */
+html[data-style=agua],html[data-style=agua][data-theme=light]{--btn:var(--gold);--btn-ink:var(--on-gold)}
+html[data-style=agua] .side nav [data-t]{border-left-color:transparent}
+html[data-style=agua] .side .grp{color:var(--muted)}

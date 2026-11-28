@@ -127,36 +127,108 @@ app.post('/api/login', (req, res) => {
 app.post('/api/logout', (req, res) => req.session.destroy(() => res.json({ ok: true })));
 app.get('/api/me', (req, res) => res.json({ user: req.session.user || null, categories: CATEGORIES, invCats: biz.INV_CATS, expCats: biz.EXP_CATS }));
 
-// ---------- Generador de descripciones con IA (Gemini Vision) ----------
+
+// ---------- Generador de descripciones con IA (OpenAI Vision) ----------
 app.post('/api/ai/product-description', requireEntrepreneur, imageUpload.single('image'), async (req, res) => {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) return res.status(503).json({ error: 'Falta configurar GEMINI_API_KEY en Railway.' });
+  const apiKey = process.env.OPENAI_API_KEY;
+
+  if (!apiKey) {
+    return res.status(503).json({
+      error: 'Falta configurar OPENAI_API_KEY en Railway.'
+    });
+  }
+
   const name = clean(req.body.name, 80);
   const category = clean(req.body.category, 30);
   const features = clean(req.body.features, 600);
-  if (name.length < 3) return res.status(400).json({ error: 'Escribe el nombre del producto.' });
-  if (!req.file && features.length < 10) return res.status(400).json({ error: 'Sube una imagen o escribe algunas caracteristicas.' });
-  try {
-    const parts = [{ text: `Redacta una descripcion comercial clara y atractiva en espanol para publicar en el mercado de IMPULZ. Nombre: ${name}. Categoria: ${category}. Caracteristicas indicadas: ${features || 'Observa la imagen y describe solo lo que sea visible'}. No inventes materiales, medidas, marcas, certificaciones ni beneficios que no esten confirmados. Maximo 500 caracteres. Devuelve solamente la descripcion, sin titulo ni comillas.` }];
-    if (req.file) parts.push({ inlineData: { mimeType: req.file.mimetype, data: req.file.buffer.toString('base64') } });
-    const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
-    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ contents: [{ role: 'user', parts }], generationConfig: { temperature: 0.5, maxOutputTokens: 220 } })
+
+  if (name.length < 3) {
+    return res.status(400).json({ error: 'Escribe el nombre del producto.' });
+  }
+
+  if (!req.file && features.length < 10) {
+    return res.status(400).json({
+      error: 'Sube una imagen o escribe algunas caracteristicas.'
     });
-    const result = await response.json();
-    if (!response.ok) {
-      const msg = result?.error?.message || 'El servicio de IA no pudo generar la descripcion.';
-      return res.status(502).json({ error: msg.slice(0, 350) });
+  }
+
+  try {
+    const prompt = `Redacta una descripcion comercial clara y atractiva en espanol para publicar en el mercado de IMPULZ.
+
+Nombre: ${name}.
+Categoria: ${category}.
+Caracteristicas indicadas: ${features || 'Observa la imagen y describe solo lo que sea visible'}.
+
+No inventes materiales, medidas, marcas, certificaciones ni beneficios que no esten confirmados.
+Maximo 500 caracteres.
+Devuelve solamente la descripcion, sin titulo ni comillas.`;
+
+    const content = [{ type: 'text', text: prompt }];
+
+    if (req.file) {
+      const base64Image = req.file.buffer.toString('base64');
+      const imageUrl = `data:${req.file.mimetype};base64,${base64Image}`;
+
+      content.push({
+        type: 'image_url',
+        image_url: {
+          url: imageUrl,
+          detail: 'auto'
+        }
+      });
     }
-    const description = (result.candidates?.[0]?.content?.parts || []).map(x => x.text || '').join('').trim().slice(0, 500);
-    if (!description) return res.status(502).json({ error: 'La IA no devolvio una descripcion. Intenta otra vez.' });
+
+    const model = process.env.OPENAI_MODEL || 'gpt-4o-mini';
+
+    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`
+      },
+      body: JSON.stringify({
+        model,
+        messages: [
+          {
+            role: 'user',
+            content
+          }
+        ],
+        temperature: 0.5,
+        max_tokens: 220
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      console.error('Error de OpenAI:', result.error?.message || result);
+      return res.status(502).json({
+        error: result.error?.message || 'OpenAI no pudo generar la descripcion.'
+      });
+    }
+
+    const description = result.choices?.[0]?.message?.content
+      ?.trim()
+      .slice(0, 500);
+
+    if (!description) {
+      return res.status(502).json({
+        error: 'La IA no devolvio una descripcion. Intenta otra vez.'
+      });
+    }
+
     res.json({ description });
+
   } catch (error) {
     console.error('Error generando descripcion:', error.message);
-    res.status(502).json({ error: 'No se pudo conectar con el servicio de IA. Revisa la conexion e intenta otra vez.' });
+
+    res.status(502).json({
+      error: 'No se pudo conectar con OpenAI. Revisa la conexion e intenta otra vez.'
+    });
   }
 });
+
 
 // ---------- Mercado ----------
 app.get('/api/products', (req, res) => {
